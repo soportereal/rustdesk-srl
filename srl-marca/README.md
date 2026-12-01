@@ -14,7 +14,7 @@ Cómo se arma nuestro RustDesk a partir de **cualquier versión oficial**, sin p
 - **`APP_NAME` no se cambia nunca**: de él depende la carpeta de configuración → el ID y la clave de cada PC.
 - **Lo que ve la gente es `NOMBRE_VISIBLE` = «FactuPOS Soporte»** (#4061): menú de Linux y accesos directos de Windows.
   El producto MSI sigue «Soporte Remoto Factupos»: el `UpgradeCode` sale de ese nombre y cambiarlo instalaría un 2º programa.
-- Ícono (#4061): identidad de la familia FactuPOS (versión 3D final) = fondo NEGRO con resplandor + dibujo y letras 3D del color propio + logo FactuPOS 3D arriba
+- Ícono (#4061): identidad de la familia FactuPOS (logo FactuPOS APROBADO 1-dic: el original en cubo parejo, plano, cinta de 2 mm) = fondo NEGRO con resplandor + dibujo y letras 3D del color propio + logo FactuPOS 3D arriba
   a la izquierda + nombre abajo. Soporte = auricular ÁMBAR y «SOPORTE». Fuente y generador:
   `/var/www/_proyectos/apps/android/factupos-soporteremoto/icono/` (`generar_icono.py soporte <carpeta>`).
 - Si RustDesk cambia algo que la receta toca, `aplicar.sh` **se frena** con `❌ RECETA: …`. Se ajusta el
