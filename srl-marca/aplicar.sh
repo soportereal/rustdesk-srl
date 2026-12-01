@@ -18,6 +18,9 @@ SRC="${1:?falta la carpeta del código oficial}"
 AQUI="$(cd "$(dirname "$0")" && pwd)"
 
 APP_NAME="Soporte Remoto Factupos"
+# Nombre que VE la gente (menú de Linux, accesos directos de Windows) — #4061, 1-dic-2026.
+# Es solo la etiqueta: APP_NAME, el .exe y el nombre del producto MSI (de él sale el UpgradeCode) NO cambian.
+NOMBRE_VISIBLE="FactuPOS Soporte"
 SERVIDOR="remote.factupos.com"
 LLAVE="Ka3nu6yPqf05OpwXeaMx6DqA7JKAXKl5oC58TKyf1WI="
 WEB="https://soportereal.com"
@@ -57,8 +60,14 @@ reemplazar "$C" 'pub const RS_PUB_KEY: &str = "[^"]*";' \
 
 echo "== 2. Lanzador de Linux (res/rustdesk.desktop)"
 D="$SRC/res/rustdesk.desktop"
-reemplazar "$D" '^Name=RustDesk$' "Name=$APP_NAME" "nombre en el menú"
-reemplazar "$D" '^Comment=Remote Desktop$' "Comment=$APP_NAME" "descripción en el menú"
+reemplazar "$D" '^Name=RustDesk$' "Name=$NOMBRE_VISIBLE" "nombre en el menú"
+reemplazar "$D" '^Comment=Remote Desktop$' "Comment=$NOMBRE_VISIBLE" "descripción en el menú"
+
+echo "== 2b. Accesos directos de Windows (res/msi/Package/Language/Package.en-us.wxl) — #4061"
+W="$SRC/res/msi/Package/Language/Package.en-us.wxl"
+reemplazar "$W" '<String Id="SC_Client" Value="RustDesk" />' "<String Id=\"SC_Client\" Value=\"$NOMBRE_VISIBLE\" />" "nombre del acceso directo"
+reemplazar "$W" '<String Id="SC_Client_Desc" Value="Start RustDesk\." />' "<String Id=\"SC_Client_Desc\" Value=\"Abrir $NOMBRE_VISIBLE.\" />" "descripción del acceso directo"
+reemplazar "$W" '<String Id="SC_Client_Tray" Value="RustDesk Tray" />' "<String Id=\"SC_Client_Tray\" Value=\"$NOMBRE_VISIBLE (bandeja)\" />" "acceso de inicio (bandeja)"
 
 echo "== 3. «Powered by» (flutter/lib/common.dart)"
 F="$SRC/flutter/lib/common.dart"
@@ -77,6 +86,7 @@ grep -qE '^\s+- assets/$' "$SRC/flutter/pubspec.yaml" || fallo "pubspec.yaml ya 
 
 echo "== 5. Comprobación final"
 grep -q "\"$SERVIDOR\"" "$C" && grep -q "$LLAVE" "$C" && grep -q "\"$APP_NAME\"" "$C" || fallo "config.rs no quedó con la marca"
-grep -q "^Name=$APP_NAME$" "$D" || fallo "el lanzador no quedó con el nombre"
+grep -q "^Name=$NOMBRE_VISIBLE$" "$D" || fallo "el lanzador no quedó con el nombre"
+grep -q "Value=\"$NOMBRE_VISIBLE\"" "$W" || fallo "los accesos directos de Windows no quedaron con el nombre"
 grep -q "$POWERED" "$F" || fallo "el pie no quedó con «$POWERED»"
-ok "marca aplicada: $APP_NAME · $SERVIDOR"
+ok "marca aplicada: $NOMBRE_VISIBLE ($APP_NAME) · $SERVIDOR"

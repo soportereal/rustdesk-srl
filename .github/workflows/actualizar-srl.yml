@@ -199,7 +199,7 @@ jobs:
           mkdir x && dpkg-deb -x "$DEB" x
           strings x/usr/share/rustdesk/lib/librustdesk.so | grep -q remote.factupos.com || { echo "❌ sin el servidor"; exit 1; }
           strings x/usr/share/rustdesk/lib/librustdesk.so | grep -q "Soporte Remoto Factupos" || { echo "❌ sin el nombre"; exit 1; }
-          grep -q "^Name=Soporte Remoto Factupos$" x/usr/share/applications/rustdesk.desktop || { echo "❌ lanzador"; exit 1; }
+          grep -q "^Name=FactuPOS Soporte$" x/usr/share/applications/rustdesk.desktop || { echo "❌ lanzador"; exit 1; }
           strings x/usr/share/rustdesk/lib/librustdesk.so > textos.txt
           grep -qF "libs/clipboard/src/platform/unix/fuse/mod.rs" textos.txt || { echo "❌ sin copiar/pegar archivos (unix-file-copy-paste)"; exit 1; }
           mv "$DEB" "../SoporteRemoto-Factupos-${V}-x86_64.deb"
