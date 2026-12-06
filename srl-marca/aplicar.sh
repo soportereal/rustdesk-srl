@@ -19,6 +19,7 @@ AQUI="$(cd "$(dirname "$0")" && pwd)"
 
 APP_NAME="Soporte Remoto Factupos"
 # Nombre que VE la gente (menú de Linux, accesos directos de Windows) — #4061, 1-dic-2026.
+# #4201 (6-dic): también el título de la ventana y el nombre en «Agregar o quitar programas».
 # Es solo la etiqueta: APP_NAME, el .exe y el nombre del producto MSI (de él sale el UpgradeCode) NO cambian.
 NOMBRE_VISIBLE="FactuPOS Soporte"
 SERVIDOR="remote.factupos.com"
@@ -69,10 +70,20 @@ reemplazar "$W" '<String Id="SC_Client" Value="RustDesk" />' "<String Id=\"SC_Cl
 reemplazar "$W" '<String Id="SC_Client_Desc" Value="Start RustDesk\." />' "<String Id=\"SC_Client_Desc\" Value=\"Abrir $NOMBRE_VISIBLE.\" />" "descripción del acceso directo"
 reemplazar "$W" '<String Id="SC_Client_Tray" Value="RustDesk Tray" />' "<String Id=\"SC_Client_Tray\" Value=\"$NOMBRE_VISIBLE (bandeja)\" />" "acceso de inicio (bandeja)"
 
+echo "== 2c. Nombre en «Agregar o quitar programas» de Windows (res/msi/preprocess.py) — #4201"
+# Solo el DisplayName del registro: el producto MSI ($(var.Product)) sigue siendo APP_NAME porque de él salen el .exe,
+# el servicio, las carpetas y el UpgradeCode. FactuPOS Apps de Windows lo detecta con los DOS nombres (catalogo.php).
+P="$SRC/res/msi/preprocess.py"
+reemplazar "$P" 'Name="DisplayName" Value="\{args\.app_name\}"' "Name=\"DisplayName\" Value=\"$NOMBRE_VISIBLE\"" "nombre en la lista de programas"
+
 echo "== 3. «Powered by» (flutter/lib/common.dart)"
 F="$SRC/flutter/lib/common.dart"
 reemplazar "$F" "launchUrl\(Uri\.parse\('https://rustdesk\.com'\)\);" "launchUrl(Uri.parse('$WEB'));" "enlace del pie"
 reemplazar "$F" 'translate\("powered_by_me"\),' "\"$POWERED\"," "texto del pie"
+# Título de la ventana (#4201): getWindowName() usaba APP_NAME; se cambia solo lo que se ve.
+reemplazar "$F" '^(String getWindowName\(\{WindowType\? overrideType\}\) \{\n  final name = )bind\.mainGetAppNameSync\(\);' \
+    "String getWindowName({WindowType? overrideType}) {
+  final name = '$NOMBRE_VISIBLE';" "título de la ventana"
 grep -q "assets/logo.png" "$F" || fallo "common.dart ya no carga assets/logo.png: revisar cómo se pone el logo"
 
 echo "== 4. Logo e íconos"
@@ -88,5 +99,7 @@ echo "== 5. Comprobación final"
 grep -q "\"$SERVIDOR\"" "$C" && grep -q "$LLAVE" "$C" && grep -q "\"$APP_NAME\"" "$C" || fallo "config.rs no quedó con la marca"
 grep -q "^Name=$NOMBRE_VISIBLE$" "$D" || fallo "el lanzador no quedó con el nombre"
 grep -q "Value=\"$NOMBRE_VISIBLE\"" "$W" || fallo "los accesos directos de Windows no quedaron con el nombre"
+grep -q "Value=\"$NOMBRE_VISIBLE\"" "$P" || fallo "la lista de programas no quedó con el nombre"
+grep -q "final name = '$NOMBRE_VISIBLE';" "$F" || fallo "el título de la ventana no quedó con el nombre"
 grep -q "$POWERED" "$F" || fallo "el pie no quedó con «$POWERED»"
 ok "marca aplicada: $NOMBRE_VISIBLE ($APP_NAME) · $SERVIDOR"
