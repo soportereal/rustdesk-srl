@@ -70,11 +70,16 @@ reemplazar "$W" '<String Id="SC_Client" Value="RustDesk" />' "<String Id=\"SC_Cl
 reemplazar "$W" '<String Id="SC_Client_Desc" Value="Start RustDesk\." />' "<String Id=\"SC_Client_Desc\" Value=\"Abrir $NOMBRE_VISIBLE.\" />" "descripción del acceso directo"
 reemplazar "$W" '<String Id="SC_Client_Tray" Value="RustDesk Tray" />' "<String Id=\"SC_Client_Tray\" Value=\"$NOMBRE_VISIBLE (bandeja)\" />" "acceso de inicio (bandeja)"
 
-echo "== 2c. Nombre en «Agregar o quitar programas» de Windows (res/msi/preprocess.py) — #4201"
-# Solo el DisplayName del registro: el producto MSI ($(var.Product)) sigue siendo APP_NAME porque de él salen el .exe,
-# el servicio, las carpetas y el UpgradeCode. FactuPOS Apps de Windows lo detecta con los DOS nombres (catalogo.php).
-P="$SRC/res/msi/preprocess.py"
-reemplazar "$P" 'Name="DisplayName" Value="\{args\.app_name\}"' "Name=\"DisplayName\" Value=\"$NOMBRE_VISIBLE\"" "nombre en la lista de programas"
+echo "== 2c. Nombre en «Agregar o quitar programas» de Windows (res/msi/Package) — #4201"
+# Desde 1.5.x la lista de programas toma el NOMBRE DEL PAQUETE MSI (registro nativo). Se cambia solo ese Name:
+# $(var.Product) sigue siendo APP_NAME (de él salen el .exe, el servicio, las carpetas y el UpgradeCode), y la
+# impresora virtual se sigue nombrando con APP_NAME (si usara el nombre nuevo, al desinstalar quedaría la vieja).
+# FactuPOS Apps de Windows lo detecta con los DOS nombres (descarga/catalogo.php).
+P="$SRC/res/msi/Package/Package.wxs"
+reemplazar "$P" '<Package Name="\$\(var\.Product\)"' "<Package Name=\"$NOMBRE_VISIBLE\"" "nombre en la lista de programas"
+RW="$SRC/res/msi/Package/Components/RustDesk.wxs"
+reemplazar "$RW" 'Property="InstallPrinter" Value="\[ProductName\]\|' 'Property="InstallPrinter" Value="$(var.Product)|' "impresora (instalar) con el nombre interno"
+reemplazar "$RW" 'Property="UninstallPrinter" Value="\[ProductName\]"' 'Property="UninstallPrinter" Value="$(var.Product)"' "impresora (quitar) con el nombre interno"
 
 echo "== 3. «Powered by» (flutter/lib/common.dart)"
 F="$SRC/flutter/lib/common.dart"
@@ -99,7 +104,8 @@ echo "== 5. Comprobación final"
 grep -q "\"$SERVIDOR\"" "$C" && grep -q "$LLAVE" "$C" && grep -q "\"$APP_NAME\"" "$C" || fallo "config.rs no quedó con la marca"
 grep -q "^Name=$NOMBRE_VISIBLE$" "$D" || fallo "el lanzador no quedó con el nombre"
 grep -q "Value=\"$NOMBRE_VISIBLE\"" "$W" || fallo "los accesos directos de Windows no quedaron con el nombre"
-grep -q "Value=\"$NOMBRE_VISIBLE\"" "$P" || fallo "la lista de programas no quedó con el nombre"
+grep -q "<Package Name=\"$NOMBRE_VISIBLE\"" "$P" || fallo "la lista de programas no quedó con el nombre"
+! grep -q "\[ProductName\]" "$RW" || fallo "queda un [ProductName] en RustDesk.wxs (la impresora cambiaría de nombre)"
 grep -q "final name = '$NOMBRE_VISIBLE';" "$F" || fallo "el título de la ventana no quedó con el nombre"
 grep -q "$POWERED" "$F" || fallo "el pie no quedó con «$POWERED»"
 ok "marca aplicada: $NOMBRE_VISIBLE ($APP_NAME) · $SERVIDOR"
