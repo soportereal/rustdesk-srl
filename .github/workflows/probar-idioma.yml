@@ -38,7 +38,7 @@ jobs:
           Start-Process msiexec "/i `"$pwd\nuevo.msi`""; Start-Sleep 8; $w = New-Object -ComObject WScript.Shell
           "ventana: $((Get-Process msiexec | Where-Object MainWindowTitle).MainWindowTitle)"
           $w.AppActivate((Get-Process msiexec | Where-Object MainWindowTitle | Select-Object -First 1).Id) | Out-Null
-          Foto 1; $w.SendKeys('{ENTER}'); Foto 2; $w.SendKeys('%a'); Start-Sleep 1; Foto 3; $w.SendKeys('%s'); Foto 4; $w.SendKeys('%s'); Foto 5; $w.SendKeys('%i'); Start-Sleep 25; Foto 6
+          Foto 1; $w.SendKeys('{ENTER}'); Foto 2; $w.SendKeys(' '); Start-Sleep 1; $w.SendKeys('{ENTER}'); Foto 3; $w.SendKeys('{ENTER}'); Foto 4; $w.SendKeys('%i'); Foto 5; Start-Sleep 20; Foto 6
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: fotos, path: fotos, retention-days: 1 }
