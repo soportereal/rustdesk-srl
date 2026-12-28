@@ -19,3 +19,17 @@ jobs:
         run: |
           srl-marca/actualizacion/compilar.ps1 "$pwd\FactuPOS-Actualizacion.exe"
           srl-marca/actualizacion/prueba.ps1 ${{ matrix.parte }} "$pwd\FactuPOS-Actualizacion.exe"
+  # #5019: un Soporte viejo ya instalado (32 bits, otra carpeta, de otro, o con el nuevo fallando) → queda uno solo, mismo ID
+  uno-solo:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [ x86, carpeta, ajeno, falla ]
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: |
+          srl-marca/actualizacion/compilar.ps1 "$pwd\FactuPOS-Actualizacion.exe"
+          srl-marca/actualizacion/prueba-uno-solo.ps1 ${{ matrix.parte }} "$pwd\FactuPOS-Actualizacion.exe"

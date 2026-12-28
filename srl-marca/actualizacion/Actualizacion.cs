@@ -27,10 +27,10 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("FactuPOS Actualización")]
 [assembly: AssemblyProduct("FactuPOS Actualización")]
 [assembly: AssemblyCompany("Soporte Real S.R.L.")]
-[assembly: AssemblyVersion("0.2.0.0")]
-[assembly: AssemblyFileVersion("0.2.0.0")]
+[assembly: AssemblyVersion("0.3.0.0")]
+[assembly: AssemblyFileVersion("0.3.0.0")]
 
-static class Actualizacion
+static partial class Actualizacion
 {
     const string Base = "https://soportereal.com/software/factupos-app/windows/";
     const string Manifiesto = Base + "Factupos-Actualizacion.json";
@@ -55,6 +55,8 @@ static class Actualizacion
         }
         if (!new WindowsPrincipal(WindowsIdentity.GetCurrent()).IsInRole(WindowsBuiltInRole.Administrator)) return 5;
         int c = Uno(que);
+        // Recién instalado: que la tarea quite cualquier Soporte viejo (Limpieza.cs). Va por la tarea porque el instalador todavía no terminó
+        if (que == "--instalar" && c == 0) try { Correr(Sistema("schtasks.exe"), "/Run /TN \"" + Tarea + "\"", 60); } catch (Exception) { }
         // El instalador nuevo trae su actualizador, pero no pudo ponerlo mientras este corría: se pone al terminar
         if (Relevo != null) Process.Start(new ProcessStartInfo(Relevo, "--instalar") { UseShellExecute = false, CreateNoWindow = true });
         return c;
@@ -75,6 +77,7 @@ static class Actualizacion
                 else
                 {
                     if (!string.Equals(Assembly.GetExecutingAssembly().Location, Exe, StringComparison.OrdinalIgnoreCase)) return 3;
+                    Limpiar();
                     Revisar(que == "--ahora");
                 }
                 return 0;
@@ -122,6 +125,7 @@ static class Actualizacion
         Correr(Sistema("schtasks.exe"), "/Delete /F /TN \"" + Tarea + "\"", 60);
         Vista(true).DeleteSubKeyTree(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\FactuPOS Actualizacion", false);
         if (!Directory.Exists(Carpeta)) return;
+        if (Directory.Exists(Pase)) Directory.Delete(Pase, true);
         foreach (var f in Directory.GetFiles(Carpeta)) Borrar(f);
         try { Directory.Delete(Carpeta); } catch (IOException) { MoveFileEx(Carpeta, null, 4); }
     }
@@ -267,9 +271,10 @@ static class Actualizacion
     /** Los cuatro números: dos armados nuestros de la misma versión de RustDesk se distinguen solo por el último. */
     static Version Llena(Version v) { return new Version(v.Major, v.Minor, Math.Max(v.Build, 0), Math.Max(v.Revision, 0)); }
 
-    static string Id(Soporte s)
+    static string Id(Soporte s) { return IdDe(Path.Combine(s.Carpeta, App + ".exe")); }
+
+    static string IdDe(string exe)
     {
-        string exe = Path.Combine(s.Carpeta, App + ".exe");
         if (!File.Exists(exe)) return "";
         using (var p = Process.Start(new ProcessStartInfo(exe, "--get-id") { UseShellExecute = false, RedirectStandardOutput = true, CreateNoWindow = true }))
         {
