@@ -17,6 +17,10 @@ on:
         description: "Compilar también Windows (.msi)"
         type: boolean
         default: true
+      firmar:
+        description: "Firmar el .msi de Windows con el certificado de Soporte Real (gasta firmas del plan)"
+        type: boolean
+        default: false
 
 run-name: Soporte Remoto Factupos ${{ inputs.version }}
 
@@ -276,7 +280,20 @@ jobs:
           "
           python preprocess.py --arp -d ../../rustdesk --app-name "Soporte Remoto Factupos" -v ${{ inputs.version }}
 
+      # #4461: con «firmar», el .msi lo arma el trabajo windows-firmado: hay que firmar las piezas ANTES de empaquetarlas
+      - name: Pasar las piezas al trabajo que firma
+        if: ${{ inputs.firmar }}
+        shell: bash
+        run: tar czf piezas.tgz code/rustdesk code/res/msi
+      - if: ${{ inputs.firmar }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: piezas-sin-firmar
+          path: piezas.tgz
+          retention-days: 1
+
       - name: Compilar el MSI
+        if: ${{ !inputs.firmar }}
         shell: pwsh
         working-directory: code/res/msi
         run: |
@@ -284,8 +301,99 @@ jobs:
           msbuild msi.sln -p:Configuration=Release -p:Platform=x64 /p:TargetVersion=Windows10
 
       - name: Renombrar el MSI
+        if: ${{ !inputs.firmar }}
         shell: bash
         run: mv code/res/msi/Package/bin/x64/Release/en-us/Package.msi ./SoporteRemoto-Factupos-${{ inputs.version }}-x86_64.msi
+
+      - if: ${{ !inputs.firmar }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: SoporteRemoto-Factupos-${{ inputs.version }}-windows-msi
+          path: SoporteRemoto-Factupos-*.msi
+
+  # #4461 / #4962: Windows 11 con «Control inteligente de aplicaciones» bloquea cualquier .exe o .dll sin firma.
+  # Va aparte de la compilación: los secretos no conviven con las acciones de terceros, y si la firma falla se
+  # repite solo este trabajo («Re-run failed jobs»), sin volver a compilar 50 minutos.
+  # Los secretos ES_* viven en el entorno «firma» del repo (solo la rama main).
+  windows-firmado:
+    if: ${{ inputs.windows && inputs.firmar }}
+    needs: windows
+    runs-on: windows-2022
+    environment: firma
+    permissions:
+      contents: read
+    steps:
+      - name: Receta (este repo)
+        uses: actions/checkout@v4
+        with:
+          path: srl
+          sparse-checkout: srl-marca
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: piezas-sin-firmar
+      - shell: bash
+        run: tar xzf piezas.tgz && rm piezas.tgz
+
+      - uses: microsoft/setup-msbuild@v2
+
+      - name: Cargar el certificado
+        shell: pwsh
+        env:
+          ES_USERNAME: ${{ secrets.ES_USERNAME }}
+          ES_PASSWORD: ${{ secrets.ES_PASSWORD }}
+          ES_TOTP_SECRET: ${{ secrets.ES_TOTP_SECRET }}
+        run: srl/srl-marca/firmar.ps1 preparar
+
+      - name: Firmar las piezas
+        shell: pwsh
+        run: srl/srl-marca/firmar.ps1 firmar code/rustdesk
+
+      # CustomActions.dll va DENTRO del .msi y Windows la corre al instalar: se compila y firma antes de armarlo
+      - name: Compilar y firmar CustomActions.dll
+        shell: pwsh
+        run: |
+          Push-Location code/res/msi
+          nuget restore msi.sln
+          if ($LASTEXITCODE) { throw 'nuget' }
+          msbuild msi.sln -t:CustomActions -p:Configuration=Release -p:Platform=x64 /p:TargetVersion=Windows10
+          if ($LASTEXITCODE) { throw 'msbuild CustomActions' }
+          Pop-Location
+          $dll = @(Get-ChildItem code/res/msi -Recurse -Filter CustomActions.dll | Where-Object FullName -notmatch '\\obj\\')
+          if ($dll.Count -ne 1) { throw "se esperaba 1 CustomActions.dll y hay $($dll.Count)" }
+          "CA_DLL=$($dll[0].FullName)" >> $env:GITHUB_ENV
+          srl/srl-marca/firmar.ps1 firmar $dll[0].FullName
+
+      - name: Armar el MSI
+        shell: pwsh
+        run: |
+          Push-Location code/res/msi
+          msbuild msi.sln -p:Configuration=Release -p:Platform=x64 /p:TargetVersion=Windows10
+          if ($LASTEXITCODE) { throw 'msbuild' }
+          Pop-Location
+          # si msbuild la hubiera vuelto a compilar, la firma se habría perdido
+          srl/srl-marca/firmar.ps1 comprobar $env:CA_DLL
+          Move-Item code/res/msi/Package/bin/x64/Release/en-us/Package.msi SoporteRemoto-Factupos-${{ inputs.version }}-x86_64.msi
+
+      - name: Firmar el MSI
+        shell: pwsh
+        run: srl/srl-marca/firmar.ps1 firmar SoporteRemoto-Factupos-${{ inputs.version }}-x86_64.msi
+
+      # Se abre el .msi terminado y se mira lo que de verdad va a quedar en la computadora del cliente
+      - name: Comprobar lo que instala
+        shell: pwsh
+        run: |
+          $msi = (Get-Item SoporteRemoto-Factupos-*.msi).FullName
+          $p = Start-Process msiexec -ArgumentList '/a', "`"$msi`"", '/qn', "TARGETDIR=`"$env:RUNNER_TEMP\instalado`"" -Wait -PassThru
+          if ($p.ExitCode) { throw "msiexec /a: $($p.ExitCode)" }
+          # msiexec deja también una copia del .msi, que siempre queda sin firma: no cuenta
+          Remove-Item "$env:RUNNER_TEMP\instalado\*.msi"
+          srl/srl-marca/firmar.ps1 comprobar "$env:RUNNER_TEMP\instalado"
+
+      - name: Quitar el certificado
+        if: always()
+        shell: pwsh
+        run: srl/srl-marca/firmar.ps1 quitar
 
       - uses: actions/upload-artifact@v4
         with:
