@@ -235,6 +235,11 @@ jobs:
         with:
           name: puente
           path: code
+      - name: Receta (este repo)
+        uses: actions/checkout@v4
+        with:
+          path: srl
+          sparse-checkout: srl-marca
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -271,6 +276,8 @@ jobs:
           mkdir -p rustdesk
           cp -r flutter/build/windows/x64/runner/Release/* rustdesk/
           mv "rustdesk/rustdesk.exe" "rustdesk/Soporte Remoto Factupos.exe"
+          # #4461: todo lo de esta carpeta entra al .msi
+          pwsh ../srl/srl-marca/actualizacion/compilar.ps1 rustdesk/FactuPOS-Actualizacion.exe
           cd res/msi
           # preprocess.py llama al binario con shell=True: el nombre con espacios hay que citarlo
           python -c "
@@ -310,6 +317,25 @@ jobs:
         with:
           name: SoporteRemoto-Factupos-${{ inputs.version }}-windows-msi
           path: SoporteRemoto-Factupos-*.msi
+
+  # #4461: instala el .msi recién armado y prueba que se actualice, con certificados de mentira. Solo en los armados sin firmar.
+  windows-probar:
+    if: ${{ inputs.windows && !inputs.firmar }}
+    needs: windows
+    runs-on: windows-2022
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: srl-marca
+      - uses: actions/download-artifact@v4
+        with:
+          name: SoporteRemoto-Factupos-${{ inputs.version }}-windows-msi
+          path: msi
+      - shell: pwsh
+        run: srl-marca/actualizacion/prueba.ps1 instalador -Msi (Get-Item msi/*.msi).FullName
 
   # #4461 / #4962: Windows 11 con «Control inteligente de aplicaciones» bloquea cualquier .exe o .dll sin firma.
   # Va aparte de la compilación: los secretos no conviven con las acciones de terceros, y si la firma falla se

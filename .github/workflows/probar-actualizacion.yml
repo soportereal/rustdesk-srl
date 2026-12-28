@@ -1,0 +1,21 @@
+# FactuPOS Actualización (#5019, #4461): compila y prueba el actualizador solo, con certificados de mentira. No firma ni publica nada.
+name: Probar FactuPOS Actualización
+on:
+  push:
+    paths: [ 'srl-marca/actualizacion/**', '.github/workflows/probar-actualizacion.yml' ]
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [ actualiza, rechaza ]
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: |
+          srl-marca/actualizacion/compilar.ps1 "$pwd\FactuPOS-Actualizacion.exe"
+          srl-marca/actualizacion/prueba.ps1 ${{ matrix.parte }} "$pwd\FactuPOS-Actualizacion.exe"

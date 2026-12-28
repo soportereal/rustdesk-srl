@@ -59,6 +59,14 @@ reemplazar "$C" 'pub const RENDEZVOUS_SERVERS: &\[&str\] = &\[[^\]]*\];' \
 reemplazar "$C" 'pub const RS_PUB_KEY: &str = "[^"]*";' \
     "pub const RS_PUB_KEY: &str = \"$LLAVE\";" "llave pública del servidor"
 
+echo "== 1b. Dirección del servicio de cuentas (src/common.rs) — #5019"
+# Sin esto la app la deduce como http://…:21114 y, desde internet, el nombre de la computadora no llega a Equipos Remotos.
+K="$SRC/src/common.rs"
+reemplazar "$K" '^    let s0 = get_custom_rendezvous_server\(custom\);$' "    if custom.is_empty() || custom == \"$SERVIDOR\" {
+        return \"https://$SERVIDOR\".to_owned();
+    }
+    let s0 = get_custom_rendezvous_server(custom);" "servicio de cuentas por https"
+
 echo "== 2. Lanzador de Linux (res/rustdesk.desktop)"
 D="$SRC/res/rustdesk.desktop"
 reemplazar "$D" '^Name=RustDesk$' "Name=$NOMBRE_VISIBLE" "nombre en el menú"
@@ -81,6 +89,47 @@ RW="$SRC/res/msi/Package/Components/RustDesk.wxs"
 reemplazar "$RW" 'Property="InstallPrinter" Value="\[ProductName\]\|' 'Property="InstallPrinter" Value="$(var.Product)|' "impresora (instalar) con el nombre interno"
 reemplazar "$RW" 'Property="UninstallPrinter" Value="\[ProductName\]"' 'Property="UninstallPrinter" Value="$(var.Product)"' "impresora (quitar) con el nombre interno"
 
+echo "== 2d. FactuPOS Actualización dentro del .msi (srl-marca/actualizacion) — #4461"
+# El .exe lo compila el trabajo «windows» y entra solo, con lo demás de la carpeta. Acá: ponerlo al instalar y quitarlo al
+# desinstalar de verdad (no al cambiar de versión). Si falla, Soporte se instala igual.
+ACT='ExeCommand="&quot;[INSTALLFOLDER_INNER]FactuPOS-Actualizacion.exe&quot;'
+reemplazar "$RW" '^\t\t<InstallExecuteSequence>$' "		<CustomAction Id=\"FactuposActualizacionPoner\" Directory=\"INSTALLFOLDER_INNER\" $ACT --instalar\" Execute=\"deferred\" Impersonate=\"no\" Return=\"ignore\" />
+		<CustomAction Id=\"FactuposActualizacionQuitar\" Directory=\"INSTALLFOLDER_INNER\" $ACT --desinstalar\" Execute=\"deferred\" Impersonate=\"no\" Return=\"ignore\" />
+		<InstallExecuteSequence>
+			<Custom Action=\"FactuposActualizacionPoner\" Before=\"InstallFinalize\" Condition=\"NOT (Installed AND REMOVE AND NOT UPGRADINGPRODUCTCODE)\" />
+			<Custom Action=\"FactuposActualizacionQuitar\" Before=\"RemoveFiles\" Condition=\"REMOVE=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE\" />" "actualizador en el instalador"
+
+echo "== 2e. «Firmado por Soporte Real» en Acerca de (flutter/lib/desktop/pages/desktop_setting_page.dart) — #4461"
+# Lo contesta el actualizador, que ya sabe leer la firma de Windows. Sin él (Linux) no se muestra nada.
+S="$SRC/flutter/lib/desktop/pages/desktop_setting_page.dart"
+reemplazar "$S" '^class _About extends StatefulWidget \{$' "/// true = Windows da por válida nuestra firma en este programa; null = no se pudo saber.
+final Future<bool?> _firmaSoporteReal = () async {
+  try {
+    final exe = File(
+        '\${File(Platform.resolvedExecutable).parent.path}\\\\FactuPOS-Actualizacion.exe');
+    if (!isWindows || !await exe.exists()) return null;
+    final r = await Process.run(exe.path, ['--firma'])
+        .timeout(const Duration(seconds: 15));
+    return r.exitCode == 0;
+  } catch (_) {
+    return null;
+  }
+}();
+
+class _About extends StatefulWidget {" "lectura de la firma"
+reemplazar "$S" "^( +child: Text\\('\\\$\\{translate\\('Build Date'\\)\\}: \\\$buildDate'\\)\n +\\.marginSymmetric\\(vertical: 4\\.0\\)\\),)$" "                  child: Text('\${translate('Build Date')}: \$buildDate')
+                      .marginSymmetric(vertical: 4.0)),
+              FutureBuilder<bool?>(
+                  future: _firmaSoporteReal,
+                  builder: (context, f) => f.data == null
+                      ? const SizedBox.shrink()
+                      : SelectionArea(
+                          child: Text(f.data!
+                                  ? 'Firmado por Soporte Real'
+                                  : 'Sin firma válida')
+                              .marginSymmetric(vertical: 4.0))),"  "firma en Acerca de"
+grep -q "^import 'dart:io';" "$S" || fallo "desktop_setting_page.dart ya no importa dart:io (hace falta para leer la firma)"
+
 echo "== 3. «Powered by» (flutter/lib/common.dart)"
 F="$SRC/flutter/lib/common.dart"
 reemplazar "$F" "launchUrl\(Uri\.parse\('https://rustdesk\.com'\)\);" "launchUrl(Uri.parse('$WEB'));" "enlace del pie"
@@ -102,6 +151,7 @@ grep -qE '^\s+- assets/$' "$SRC/flutter/pubspec.yaml" || fallo "pubspec.yaml ya 
 
 echo "== 5. Comprobación final"
 grep -q "\"$SERVIDOR\"" "$C" && grep -q "$LLAVE" "$C" && grep -q "\"$APP_NAME\"" "$C" || fallo "config.rs no quedó con la marca"
+grep -q "return \"https://$SERVIDOR\".to_owned();" "$K" || fallo "common.rs no quedó con el servicio de cuentas por https"
 grep -q "^Name=$NOMBRE_VISIBLE$" "$D" || fallo "el lanzador no quedó con el nombre"
 grep -q "Value=\"$NOMBRE_VISIBLE\"" "$W" || fallo "los accesos directos de Windows no quedaron con el nombre"
 grep -q "<Package Name=\"$NOMBRE_VISIBLE\"" "$P" || fallo "la lista de programas no quedó con el nombre"

@@ -120,7 +120,7 @@ if [ "$EDAD" -lt "$ESPERA_DIAS" ]; then
 fi
 
 VER=$ULTIMA
-gh workflow run actualizar-srl.yml -R "$REPO" -f version="$VER" -f windows=true >/dev/null 2>&1 || fallo "no se pudo disparar la compilación"
+gh workflow run actualizar-srl.yml -R "$REPO" -f version="$VER" -f windows=true -f firmar=true >/dev/null 2>&1 || fallo "no se pudo disparar la compilación"
 sleep 15
 RUN=$(gh run list -R "$REPO" --workflow actualizar-srl.yml --limit 1 --json databaseId --jq '.[0].databaseId')
 echo "$VER $RUN compilando" > "$EST"
