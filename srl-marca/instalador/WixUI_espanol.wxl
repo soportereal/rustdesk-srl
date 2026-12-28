@@ -1,0 +1,598 @@
+<!-- Copyright (c) .NET Foundation and contributors. All rights reserved. Licensed under the Microsoft Reciprocal License. See LICENSE.TXT file in the project root for full license information. -->
+
+
+<!-- #4461: textos en español de WiX v4.0.5 (WixUI_es-es.wxl). Culture sigue en en-us a propósito: el instalador es uno solo y ProductLanguage no cambia. -->
+<WixLocalization Culture="en-us" Codepage="1252" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+    <String Id="WixUIBack" Value="&amp;Atrás" />
+    <String Id="WixUINext" Value="&amp;Siguiente" />
+    <String Id="WixUICancel" Value="Cancelar" />
+    <String Id="WixUIFinish" Value="&amp;Finalizar" />
+    <String Id="WixUIRetry" Value="&amp;Reintentar" />
+    <String Id="WixUIIgnore" Value="&amp;Ignorar" />
+    <String Id="WixUIYes" Value="&amp;Sí" />
+    <String Id="WixUINo" Value="&amp;No" />
+    <String Id="WixUIOK" Value="Aceptar" />
+    <String Id="WixUIPrint" Value="I&amp;mprimir" />
+
+    <String Id="AdvancedWelcomeEulaDlg_Title" Value="Instalación de [ProductName]" />
+    <String Id="AdvancedWelcomeEulaDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
+    <String Id="AdvancedWelcomeEulaDlgTitle" Value="{\WixUI_Font_Title}Lea el Contrato de licencia de [ProductName]" />
+    <String Id="AdvancedWelcomeEulaDlgLicenseAcceptedCheckBox" Value="&amp;Acepto los términos del Contrato de licencia" />
+    <String Id="AdvancedWelcomeEulaDlgDescriptionPerMachine" Value="Haga clic en Instalar para instalar el producto con las opciones predeterminadas para todos los usuarios. Haga clic en Avanzada para cambiar las opciones de instalación." />
+    <String Id="AdvancedWelcomeEulaDlgDescriptionPerUser" Value="Haga clic en Instalar para instalar el producto con las opciones predeterminadas solo para el usuario actual. Haga clic en Avanzada para cambiar las opciones de instalación." />
+    <String Id="AdvancedWelcomeEulaDlgInstall" Value="&amp;Instalar" />
+    <String Id="AdvancedWelcomeEulaDlgAdvanced" Value="A&amp;vanzada" />
+    <String Id="Advanced_Font_Normal_Size" Value="8" />
+    <String Id="Advanced_Font_Bigger_Size" Value="12" />
+    <String Id="Advanced_Font_Title_Size" Value="9" />
+    <String Id="Advanced_Font_Emphasized_Size" Value="8" />
+    <String Id="Advanced_Font_FaceName" Value="Tahoma" />
+
+    <String Id="BrowseDlg_Title" Value="Instalación de [ProductName]" />
+    <String Id="BrowseDlgComboLabel" Value="&amp;Buscar en:" />
+    <String Id="BrowseDlgWixUI_Bmp_Up" Value="WixUI_Bmp_Up" />
+    <String Id="BrowseDlgWixUI_Bmp_UpTooltip" Value="Subir un nivel" />
+    <String Id="BrowseDlgNewFolder" Value="WixUI_Bmp_New" />
+    <String Id="BrowseDlgNewFolderTooltip" Value="Crea una nueva carpeta" />
+    <String Id="BrowseDlgPathLabel" Value="&amp;Nombre de carpeta:" />
+    <String Id="BrowseDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
+    <String Id="BrowseDlgDescription" Value="Buscar la carpeta de destino" />
+    <String Id="BrowseDlgTitle" Value="{\WixUI_Font_Title}Cambiar carpeta de destino" />
+
+    <String Id="CancelDlg_Title" Value="Instalación de [ProductName]" />
+    <String Id="CancelDlgText" Value="¿Está seguro de que desea cancelar la instalación de [ProductName]?" />
+    <String Id="CancelDlgIcon" Value="WixUI_Ico_Info" />
+    <String Id="CancelDlgIconTooltip" Value="Icono de información" />
+
+    <String Id="CustomizeDlg_Title" Value="Instalación de [ProductName]" />
+    <String Id="CustomizeDlgTree" Value="Árbol de selecciones" />
+    <String Id="CustomizeDlgBrowse" Value="E&amp;xaminar..." />
+    <String Id="CustomizeDlgReset" Value="Re&amp;stablecer" />
+    <String Id="CustomizeDlgDiskCost" Value="&amp;Uso del disco" />
+    <String Id="CustomizeDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
+    <String Id="CustomizeDlgText" Value="Haga clic en los iconos del árbol siguiente para cambiar el modo en que se instalan las características." />
+    <String Id="CustomizeDlgDescription" Value="Seleccione el modo en que desea que se instalen las características." />
+    <String Id="CustomizeDlgTitle" Value="{\WixUI_Font_Title}Instalación personalizada" />
+    <String Id="CustomizeDlgItemDescription" Value="CustomizeDlgItemDescription-CustomizeDlgItemDescription" />
+    <String Id="CustomizeDlgItemSize" Value="CustomizeDlgItemSize-CustomizeDlgItemSize" />
+    <String Id="CustomizeDlgLocation" Value="CustomizeDlgLocation-CustomizeDlgLocation" />
+    <String Id="CustomizeDlgLocationLabel" Value="Ubicación:" />
+
+    <String Id="DiskCostDlg_Title" Value="Instalación de [ProductName]" />
+    <String Id="DiskCostDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
+    <String Id="DiskCostDlgText" Value="Los volúmenes resaltados no tienen espacio en disco suficiente para las características seleccionadas. Puede quitar algunos archivos de estos volúmenes, instalar menos características o seleccionar otras unidades de destino." />
+    <String Id="DiskCostDlgDescription" Value="Espacio en disco necesario para la instalación de las características seleccionadas." />
+    <String Id="DiskCostDlgTitle" Value="{\WixUI_Font_Title}Requisitos de espacio en disco" />
+    <String Id="DiskCostDlgVolumeList" Value="{120}{70}{70}{70}{70}" />
+
+    <String Id="ErrorDlg_Title" Value="Instalación de [ProductName]" />
+    <String Id="ErrorDlgErrorText" Value="Texto informativo" />
+    <String Id="ErrorDlgErrorIcon" Value="WixUI_Ico_Info" />
+    <String Id="ErrorDlgErrorIconTooltip" Value="Icono de información" />
+
+    <String Id="ExitDialog_Title" Value="Instalación de [ProductName]" />
+    <String Id="ExitDialogBitmap" Value="WixUI_Bmp_Dialog" />
+    <String Id="ExitDialogDescription" Value="Haga clic en el botón Finalizar para salir del Asistente para la instalación." />
+    <String Id="ExitDialogTitle" Value="{\WixUI_Font_Bigger}Ha completado el Asistente para la instalación de [ProductName]" />
+
+    <String Id="FatalError_Title" Value="Instalación de [ProductName]" />
+    <String Id="FatalErrorBitmap" Value="WixUI_Bmp_Dialog" />
+    <String Id="FatalErrorTitle" Value="{\WixUI_Font_Bigger}El Asistente para la instalación de [ProductName] finalizó antes de tiempo." />
+    <String Id="FatalErrorDescription1" Value="El Asistente para la instalación de [ProductName] finalizó antes de tiempo debido a un error. El sistema no se ha modificado. Para instalar el programa más tarde, vuelva a ejecutar el Asistente para la instalación." />
+    <String Id="FatalErrorDescription2" Value="Haga clic en el botón Finalizar para salir del Asistente para la instalación." />
+
+    <String Id="FeaturesDlg_Title" Value="Instalación de [ProductName]" />
+    <String Id="FeaturesDlgTree" Value="Características del producto" />
+    <String Id="FeaturesDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
+    <String Id="FeaturesDlgDescription" Value="Seleccione el modo en que desea que se instalen las características." />
+    <String Id="FeaturesDlgTitle" Value="{\WixUI_Font_Title}Características del producto" />
+    <String Id="FeaturesDlgItemDescription" Value="FeaturesDlgItemDescription" />
+    <String Id="FeaturesDlgItemSize" Value="FeaturesDlgItemSize" />
+    <String Id="FeaturesDlgInstall" Value="&amp;Instalar" />
+    <String Id="FeaturesDlgChange" Value="&amp;Cambiar" />
+
+    <String Id="FilesInUse_Title" Value="Instalación de [ProductName]" />
+    <String Id="FilesInUseExit" Value="S&amp;alir" />
+    <String Id="FilesInUseBannerBitmap" Value="WixUI_Bmp_Banner" />
+    <String Id="FilesInUseText" Value="Las siguientes aplicaciones están utilizando archivos que el programa de instalación debe actualizar. Cierre estas aplicaciones y haga clic en &amp;Reintentar para continuar con la instalación o en Salir para salir de ella." />
+    <String Id="FilesInUseDescription" Value="Algunos archivos que es necesario actualizar se están utilizando en este momento." />
+    <String Id="FilesInUseTitle" Value="{\WixUI_Font_Title}Archivos en uso" />
+
+    <String Id="InstallDirDlg_Title" Value="Instalación de [ProductName]" />
+    <String Id="InstallDirDlgChange" Value="&amp;Cambiar..." />
+    <String Id="InstallDirDlgTitle" Value="{\WixUI_Font_Title}Carpeta de destino" />
+    <String Id="InstallDirDlgDescription" Value="Haga clic en Siguiente para realizar la instalación en la carpeta predeterminada o en Cambiar para elegir otra carpeta." />
+    <String Id="InstallDirDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
+    <String Id="InstallDirDlgFolderLabel" Value="Instalar [ProductName] en:" />
+
+    <String Id="InstallScopeDlg_Title" Value="Instalación de [ProductName]" />
+    <String Id="InstallScopeDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
+    <String Id="InstallScopeDlgDescription" Value="Elija el ámbito y la carpeta de instalación" />
+    <String Id="InstallScopeDlgTitle" Value="{\WixUI_Font_Title}Ámbito de la instalación" />
+    <String Id="InstallScopeDlgPerUser" Value="{\WixUI_Font_Emphasized}Instalar &amp;solo para el usuario actual ([LogonUser])" />
+    <String Id="InstallScopeDlgPerUserDescription" Value="[ProductName] se instalará en una carpeta por usuario y solo estará disponible para su cuenta de usuario. No se necesitan privilegios de administrador local." />
+    <String Id="InstallScopeDlgNoPerUserDescription" Value="[ProductName] no admite la instalación por usuario." />
+    <String Id="InstallScopeDlgPerMachine" Value="{\WixUI_Font_Emphasized}Instalar para todos los usuarios de este &amp;equipo" />
+    <String Id="InstallScopeDlgPerMachineDescription" Value="[ProductName] se instalará en una carpeta por equipo de forma predeterminada y estará disponible a todos los usuarios. Puede cambiar la carpeta de instalación predeterminada. Se necesitan privilegios de administrador local." />
+    <String Id="InstallScopeDlgFolderLabel" Value="&amp;Carpeta de instalación:" />
+    <String Id="InstallScopeDlgChange" Value="&amp;Cambiar..." />
+
+    <String Id="InvalidDirDlg_Title" Value="Instalación de [ProductName]" />
+    <String Id="InvalidDirDlgText" Value="El directorio de instalación debe estar en una unidad de disco duro local." />
+    <String Id="InvalidDirDlgIcon" Value="WixUI_Ico_Info" />
+    <String Id="InvalidDirDlgIconTooltip" Value="Icono de información" />
+
+    <String Id="LicenseAgreementDlg_Title" Value="Instalación de [ProductName]" />
+    <String Id="LicenseAgreementDlgLicenseAcceptedCheckBox" Value="A&amp;cepto los términos del Contrato de licencia" />
+    <String Id="LicenseAgreementDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
+    <String Id="LicenseAgreementDlgDescription" Value="Lea detenidamente el siguiente Contrato de licencia" />
+    <String Id="LicenseAgreementDlgTitle" Value="{\WixUI_Font_Title}Contrato de licencia para el usuario final" />
+
+    <String Id="MaintenanceTypeDlg_Title" Value="Instalación de [ProductName]" />
+    <String Id="MaintenanceTypeDlgChangeButton" Value="&amp;Cambiar" />
+    <String Id="MaintenanceTypeDlgChangeButtonTooltip" Value="Cambiar la instalación" />
+    <String Id="MaintenanceTypeDlgRepairButton" Value="Re&amp;parar" />
+    <String Id="MaintenanceTypeDlgRepairButtonTooltip" Value="Reparar la instalación" />
+    <String Id="MaintenanceTypeDlgRemoveButton" Value="&amp;Quitar" />
+    <String Id="MaintenanceTypeDlgRemoveButtonTooltip" Value="Quitar la instalación" />
+    <String Id="MaintenanceTypeDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
+    <String Id="MaintenanceTypeDlgDescription" Value="Seleccione la operación que desea realizar." />
+    <String Id="MaintenanceTypeDlgTitle" Value="{\WixUI_Font_Title}Cambiar, reparar o quitar la instalación" />
+    <String Id="MaintenanceTypeDlgChangeText" Value="Permite cambiar el modo en que se instalan las características." />
+    <String Id="MaintenanceTypeDlgChangeDisabledText" Value="[ProductName] no tiene características que puedan seleccionarse de manera independiente." />
+    <String Id="MaintenanceTypeDlgRemoveText" Value="Quita [ProductName] de su equipo." />
+    <String Id="MaintenanceTypeDlgRemoveDisabledText" Value="No se puede quitar [ProductName]." />
+    <String Id="MaintenanceTypeDlgRepairText" Value="Repara errores en la instalación más reciente corrigiendo archivos, accesos directos y entradas de Registro que faltan o que están dañados." />
+    <String Id="MaintenanceTypeDlgRepairDisabledText" Value="No se puede reparar [ProductName]." />
+
+    <String Id="MaintenanceWelcomeDlg_Title" Value="Instalación de [ProductName]" />
+    <String Id="MaintenanceWelcomeDlgBitmap" Value="WixUI_Bmp_Dialog" />
+    <String Id="MaintenanceWelcomeDlgDescription" Value="El Asistente para la instalación permite cambiar el modo en que se instalan las características de [ProductName] en el equipo o quitarlo de este. Haga clic en Siguiente para continuar o en Cancelar para salir del Asistente para la instalación." />
+    <String Id="MaintenanceWelcomeDlgTitle" Value="{\WixUI_Font_Bigger}Asistente para la instalación de [ProductName]" />
+
+    <String Id="MsiRMFilesInUse_Title" Value="Instalación de [ProductName]" />
+    <String Id="MsiRMFilesInUseBannerBitmap" Value="WixUI_Bmp_Banner" />
+    <String Id="MsiRMFilesInUseText" Value="Las siguientes aplicaciones están utilizando archivos que el programa de instalación debe actualizar. Puede dejar que el Asistente para la instalación los cierre e intentar reiniciarlos o reiniciar el equipo más tarde." />
+    <String Id="MsiRMFilesInUseDescription" Value="Algunos archivos que es necesario actualizar se están utilizando en este momento." />
+    <String Id="MsiRMFilesInUseTitle" Value="{\WixUI_Font_Title}Archivos en uso" />
+    <String Id="MsiRMFilesInUseUseRM" Value="&amp;Cierre las aplicaciones e intente reiniciarlas." />
+    <String Id="MsiRMFilesInUseDontUseRM" Value="&amp;No cierre las aplicaciones. Será necesario reiniciar." />
+
+    <String Id="OutOfDiskDlg_Title" Value="Instalación de [ProductName]" />
+    <String Id="OutOfDiskDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
+    <String Id="OutOfDiskDlgText" Value="Los volúmenes resaltados no disponen de espacio en disco suficiente para las características seleccionadas. Puede quitar algunos archivos de dichos volúmenes, instalar menos características o seleccionar otra unidad de destino." />
+    <String Id="OutOfDiskDlgDescription" Value="El espacio en disco necesario para la instalación supera el espacio disponible en el disco." />
+    <String Id="OutOfDiskDlgTitle" Value="{\WixUI_Font_Title}Espacio en disco insuficiente" />
+    <String Id="OutOfDiskDlgVolumeList" Value="{120}{70}{70}{70}{70}" />
+
+    <String Id="OutOfRbDiskDlg_Title" Value="Instalación de [ProductName]" />
+    <String Id="OutOfRbDiskDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
+    <String Id="OutOfRbDiskDlgText" Value="Los volúmenes resaltados no disponen de espacio en disco suficiente para las características seleccionadas. Puede quitar algunos archivos de dichos volúmenes, instalar menos características o seleccionar otra unidad de destino." />
+    <String Id="OutOfRbDiskDlgDescription" Value="El espacio en disco necesario para la instalación supera el espacio disponible en disco." />
+    <String Id="OutOfRbDiskDlgTitle" Value="{\WixUI_Font_Title}Espacio en disco insuficiente" />
+    <String Id="OutOfRbDiskDlgVolumeList" Value="{120}{70}{70}{70}{70}" />
+    <String Id="OutOfRbDiskDlgText2" Value="También puede deshabilitar la funcionalidad de reversión del instalador. Esto impedirá que el instalador restaure el estado original del equipo en caso de que se interrumpa la instalación. Haga clic en Sí si desea correr el riesgo y deshabilitar la reversión." />
+
+    <String Id="PrepareDlg_Title" Value="Instalación de [ProductName]" />
+    <String Id="PrepareDlgBitmap" Value="WixUI_Bmp_Dialog" />
+    <String Id="PrepareDlgDescription" Value="Espere mientras el Asistente para la instalación se prepara para guiarlo durante la instalación." />
+    <String Id="PrepareDlgTitle" Value="{\WixUI_Font_Bigger}Asistente para la instalación de [ProductName]" />
+
+    <String Id="ProgressDlg_Title" Value="Instalación de [ProductName]" />
+    <String Id="ProgressDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
+    <String Id="ProgressDlgTextInstalling" Value="Espere mientras el Asistente para la instalación instala [ProductName]." />
+    <String Id="ProgressDlgTitleInstalling" Value="{\WixUI_Font_Title}Instalando [ProductName]" />
+    <String Id="ProgressDlgTextChanging" Value="Espere mientras el Asistente para la instalación cambia [ProductName]." />
+    <String Id="ProgressDlgTitleChanging" Value="{\WixUI_Font_Title}Cambiando [ProductName]" />
+    <String Id="ProgressDlgTextRepairing" Value="Espere mientras el Asistente para la instalación repara [ProductName]." />
+    <String Id="ProgressDlgTitleRepairing" Value="{\WixUI_Font_Title}Reparando [ProductName]" />
+    <String Id="ProgressDlgTextRemoving" Value="Espere mientras el Asistente para la instalación quita [ProductName]." />
+    <String Id="ProgressDlgTitleRemoving" Value="{\WixUI_Font_Title}Quitando [ProductName]" />
+    <String Id="ProgressDlgTextUpdating" Value="Espere mientras el Asistente para la instalación actualiza [ProductName]." />
+    <String Id="ProgressDlgTitleUpdating" Value="{\WixUI_Font_Title}Actualizando [ProductName]" />
+    <String Id="ProgressDlgProgressBar" Value="Operación completada" />
+    <String Id="ProgressDlgStatusLabel" Value="Estado:" />
+
+    <String Id="ResumeDlg_Title" Value="Instalación de [ProductName]" />
+    <String Id="ResumeDlgInstall" Value="&amp;Instalar" />
+    <String Id="ResumeDlgBitmap" Value="WixUI_Bmp_Dialog" />
+    <String Id="ResumeDlgDescription" Value="El Asistente para la instalación completará la instalación de [ProductName] en el equipo. Haga clic en Instalar para continuar o en Cancelar para salir del Asistente para la instalación." />
+    <String Id="ResumeDlgTitle" Value="{\WixUI_Font_Bigger}Reanudando el Asistente para la instalación de [ProductName]" />
+
+    <String Id="SetupTypeDlg_Title" Value="Instalación de [ProductName]" />
+    <String Id="SetupTypeDlgTypicalButton" Value="&amp;Típica" />
+    <String Id="SetupTypeDlgTypicalButtonTooltip" Value="Instalación típica" />
+    <String Id="SetupTypeDlgCustomButton" Value="&amp;Personalizada" />
+    <String Id="SetupTypeDlgCustomButtonTooltip" Value="Instalación personalizada" />
+    <String Id="SetupTypeDlgCompleteButton" Value="&amp;Completa" />
+    <String Id="SetupTypeDlgCompleteButtonTooltip" Value="Instalación completa" />
+    <String Id="SetupTypeDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
+    <String Id="SetupTypeDlgTitle" Value="{\WixUI_Font_Title}Elija un tipo de instalación" />
+    <String Id="SetupTypeDlgDescription" Value="Elija el tipo de instalación que mejor se adapte a sus necesidades." />
+    <String Id="SetupTypeDlgTypicalText" Value="Instala las características de programa más comunes. Recomendada para la mayoría de los usuarios." />
+    <String Id="SetupTypeDlgCustomText" Value="El usuario podrá elegir las características de programa que se instalarán y dónde se instalarán. Recomendada para usuarios avanzados." />
+    <String Id="SetupTypeDlgCompleteText" Value="Instalará todas las características del programa. Esta opción es la que más espacio en disco requiere." />
+
+    <String Id="UserExit_Title" Value="Instalación de [ProductName]" />
+    <String Id="UserExitBitmap" Value="WixUI_Bmp_Dialog" />
+    <String Id="UserExitTitle" Value="{\WixUI_Font_Bigger}Se interrumpió el Asistente para la instalación de [ProductName]." />
+    <String Id="UserExitDescription1" Value="Se interrumpió la instalación de [ProductName]. El sistema no se ha modificado. Para instalar este programa más tarde, vuelva a ejecutar la instalación." />
+    <String Id="UserExitDescription2" Value="Haga clic en el botón Finalizar para salir del Asistente para la instalación." />
+
+    <String Id="VerifyReadyDlg_Title" Value="Instalación de [ProductName]" />
+    <String Id="VerifyReadyDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
+    <String Id="VerifyReadyDlgInstall" Value="&amp;Instalar" />
+    <String Id="VerifyReadyDlgInstallText" Value="Haga clic en Instalar para comenzar la instalación. Haga clic en Atrás para revisar o cambiar la configuración de la instalación. Haga clic en Cancelar para salir del asistente." />
+    <String Id="VerifyReadyDlgInstallTitle" Value="{\WixUI_Font_Title}Listo para instalar [ProductName]" />
+    <String Id="VerifyReadyDlgChange" Value="&amp;Cambiar" />
+    <String Id="VerifyReadyDlgChangeText" Value="Haga clic en Cambiar para comenzar la instalación. Haga clic en Atrás para revisar o cambiar la configuración de la instalación. Haga clic en Cancelar para salir del asistente." />
+    <String Id="VerifyReadyDlgChangeTitle" Value="{\WixUI_Font_Title}Listo para cambiar [ProductName]" />
+    <String Id="VerifyReadyDlgRepair" Value="Re&amp;parar" />
+    <String Id="VerifyReadyDlgRepairText" Value="Haga clic en Reparar para reparar la instalación de [ProductName]. Haga clic en Atrás para revisar o cambiar la configuración de la instalación. Haga clic en Cancelar para salir del asistente." />
+    <String Id="VerifyReadyDlgRepairTitle" Value="{\WixUI_Font_Title}Listo para reparar [ProductName]" />
+    <String Id="VerifyReadyDlgRemove" Value="&amp;Quitar" />
+    <String Id="VerifyReadyDlgRemoveText" Value="Haga clic en Quitar para quitar [ProductName] de su equipo. Haga clic en Atrás para revisar o cambiar la configuración de la instalación. Haga clic en Cancelar para salir del asistente." />
+    <String Id="VerifyReadyDlgRemoveTitle" Value="{\WixUI_Font_Title}Listo para quitar [ProductName]" />
+    <String Id="VerifyReadyDlgUpdate" Value="&amp;Actualizar" />
+    <String Id="VerifyReadyDlgUpdateText" Value="Haga clic en Actualizar para actualizar [ProductName] desde el equipo. Haga clic en Atrás para revisar o cambiar alguna de las opciones de instalación. Haga clic en Cancelar para salir del asistente." />
+    <String Id="VerifyReadyDlgUpdateTitle" Value="{\WixUI_Font_Title}Listo para actualizar [ProductName]" />
+
+    <String Id="WaitForCostingDlg_Title" Value="Instalación de [ProductName]" />
+    <String Id="WaitForCostingDlgReturn" Value="&amp;Volver" />
+    <String Id="WaitForCostingDlgText" Value="Espere mientras el instalador determina los requisitos de espacio en disco." />
+    <String Id="WaitForCostingDlgIcon" Value="WixUI_Ico_Exclam" />
+    <String Id="WaitForCostingDlgIconTooltip" Value="Icono de exclamación" />
+
+    <String Id="WelcomeDlg_Title" Value="Instalación de [ProductName]" />
+    <String Id="WelcomeDlgBitmap" Value="WixUI_Bmp_Dialog" />
+    <String Id="WelcomeDlgDescription" Value="El Asistente para la instalación instalará [ProductName] en el equipo. Haga clic en Siguiente para continuar o en Cancelar para salir del asistente." />
+    <String Id="WelcomeUpdateDlgDescriptionUpdate" Value="El Asistente para la instalación actualizará [ProductName] en el equipo. Haga clic en Siguiente para continuar o en Cancelar para salir del asistente." />
+    <String Id="WelcomeDlgTitle" Value="{\WixUI_Font_Bigger}Asistente para la instalación de [ProductName]" />
+
+    <String Id="WelcomeEulaDlg_Title" Value="Instalación de [ProductName]" />
+    <String Id="WelcomeEulaDlgBitmap" Value="WixUI_Bmp_Dialog" />
+    <String Id="WelcomeEulaDlgLicenseAcceptedCheckBox" Value="&amp;Acepto los términos del Contrato de licencia" />
+    <String Id="WelcomeEulaDlgInstall" Value="&amp;Instalar" />
+    <String Id="WelcomeEulaDlgUpdate" Value="&amp;Actualizar" />
+    <String Id="WelcomeEulaDlgTitle" Value="{\WixUI_Font_Title}Lea el Contrato de licencia de [ProductName]" />
+
+    <String Id="ProgressTextInstallValidate" Value="Validando la instalación" />
+    <String Id="ProgressTextInstallFiles" Value="Copiando archivos nuevos" />
+    <String Id="ProgressTextInstallFilesTemplate" Value="Archivo: [1],  directorio: [9],  tamaño: [6]" />
+    <String Id="ProgressTextInstallAdminPackage" Value="Copiando archivos de instalación de la red" />
+    <String Id="ProgressTextInstallAdminPackageTemplate" Value="Archivo: [1], directorio: [9], tamaño: [6]" />
+    <String Id="ProgressTextFileCost" Value="Calculando el espacio necesario" />
+    <String Id="ProgressTextCostInitialize" Value="Calculando el espacio necesario" />
+    <String Id="ProgressTextCostFinalize" Value="Calculando el espacio necesario" />
+    <String Id="ProgressTextCreateShortcuts" Value="Creando accesos directos" />
+    <String Id="ProgressTextCreateShortcutsTemplate" Value="Acceso directo: [1]" />
+    <String Id="ProgressTextPublishComponents" Value="Publicando componentes calificados" />
+    <String Id="ProgressTextPublishComponentsTemplate" Value="Id. de componente: [1], calificador: [2]" />
+    <String Id="ProgressTextPublishFeatures" Value="Publicando características del producto" />
+    <String Id="ProgressTextPublishFeaturesTemplate" Value="Característica: [1]" />
+    <String Id="ProgressTextPublishProduct" Value="Publicando información del producto" />
+    <String Id="ProgressTextRegisterClassInfo" Value="Registrando servidores de clases" />
+    <String Id="ProgressTextRegisterClassInfoTemplate" Value="Id. de clase: [1]" />
+    <String Id="ProgressTextRegisterExtensionInfo" Value="Registrando servidores de extensiones" />
+    <String Id="ProgressTextRegisterExtensionInfoTemplate" Value="Extensión: [1]" />
+    <String Id="ProgressTextRegisterMIMEInfo" Value="Registrando información MIME" />
+    <String Id="ProgressTextRegisterMIMEInfoTemplate" Value="Tipo de contenido MIME: [1], extensión: [2]" />
+    <String Id="ProgressTextRegisterProgIdInfo" Value="Registrando identificadores de programa" />
+    <String Id="ProgressTextRegisterProgIdInfoTemplate" Value="ProgID: [1]" />
+    <String Id="ProgressTextAllocateRegistrySpace" Value="Asignando espacio del Registro" />
+    <String Id="ProgressTextAllocateRegistrySpaceTemplate" Value="Espacio disponible: [1]" />
+    <String Id="ProgressTextAppSearch" Value="Buscando aplicaciones instaladas" />
+    <String Id="ProgressTextAppSearchTemplate" Value="Propiedad: [1], firma: [2]" />
+    <String Id="ProgressTextBindImage" Value="Enlazando archivos ejecutables" />
+    <String Id="ProgressTextBindImageTemplate" Value="Archivo: [1]" />
+    <String Id="ProgressTextCCPSearch" Value="Buscando productos certificados" />
+    <String Id="ProgressTextCreateFolders" Value="Creando carpetas" />
+    <String Id="ProgressTextCreateFoldersTemplate" Value="Carpeta: [1]" />
+    <String Id="ProgressTextDeleteServices" Value="Eliminando servicios" />
+    <String Id="ProgressTextDeleteServicesTemplate" Value="Servicio: [1]" />
+    <String Id="ProgressTextDuplicateFiles" Value="Creando archivos duplicados" />
+    <String Id="ProgressTextDuplicateFilesTemplate" Value="Archivo: [1], directorio: [9], tamaño: [6]" />
+    <String Id="ProgressTextFindRelatedProducts" Value="Buscando aplicaciones relacionadas" />
+    <String Id="ProgressTextFindRelatedProductsTemplate" Value="Se encontró la aplicación: [1]" />
+    <String Id="ProgressTextInstallODBC" Value="Instalando componentes ODBC" />
+    <String Id="ProgressTextInstallServices" Value="Instalando servicios nuevos" />
+    <String Id="ProgressTextInstallServicesTemplate" Value="Servicio: [2]" />
+    <String Id="ProgressTextLaunchConditions" Value="Evaluando las condiciones de inicio" />
+    <String Id="ProgressTextMigrateFeatureStates" Value="Migrando los estados de las características desde las aplicaciones relacionadas" />
+    <String Id="ProgressTextMigrateFeatureStatesTemplate" Value="Aplicación: [1]" />
+    <String Id="ProgressTextMoveFiles" Value="Moviendo archivos" />
+    <String Id="ProgressTextMoveFilesTemplate" Value="Archivo: [1], directorio: [9], tamaño: [6]" />
+    <String Id="ProgressTextPatchFiles" Value="Aplicando revisión a archivos" />
+    <String Id="ProgressTextPatchFilesTemplate" Value="Archivo: [1], directorio: [2], tamaño: [3]" />
+    <String Id="ProgressTextProcessComponents" Value="Actualizando el registro de componentes" />
+    <String Id="ProgressTextRegisterComPlus" Value="Registrando aplicaciones y componentes COM+" />
+    <String Id="ProgressTextRegisterComPlusTemplate" Value="Id. de aplicación: [1]{{, tipo de aplicación: [2], usuarios: [3], RSN: [4]}}" />
+    <String Id="ProgressTextRegisterFonts" Value="Registrando fuentes" />
+    <String Id="ProgressTextRegisterFontsTemplate" Value="Fuente: [1]" />
+    <String Id="ProgressTextRegisterProduct" Value="Registrando producto" />
+    <String Id="ProgressTextRegisterProductTemplate" Value="[1]" />
+    <String Id="ProgressTextRegisterTypeLibraries" Value="Registrando bibliotecas de tipos" />
+    <String Id="ProgressTextRegisterTypeLibrariesTemplate" Value="Id. de la biblioteca: [1]" />
+    <String Id="ProgressTextRegisterUser" Value="Registrando usuario" />
+    <String Id="ProgressTextRegisterUserTemplate" Value="[1]" />
+    <String Id="ProgressTextRemoveDuplicateFiles" Value="Quitando archivos duplicados" />
+    <String Id="ProgressTextRemoveDuplicateFilesTemplate" Value="Archivo: [1], directorio: [9]" />
+    <String Id="ProgressTextRemoveEnvironmentStrings" Value="Actualizando cadenas de entorno" />
+    <String Id="ProgressTextRemoveEnvironmentStringsTemplate" Value="Nombre: [1], valor: [2], acción [3]" />
+    <String Id="ProgressTextRemoveExistingProducts" Value="Quitando aplicaciones" />
+    <String Id="ProgressTextRemoveExistingProductsTemplate" Value="Aplicación: [1], línea de comandos: [2]" />
+    <String Id="ProgressTextRemoveFiles" Value="Quitando archivos" />
+    <String Id="ProgressTextRemoveFilesTemplate" Value="Archivo: [1], directorio: [9]" />
+    <String Id="ProgressTextRemoveFolders" Value="Quitando carpetas" />
+    <String Id="ProgressTextRemoveFoldersTemplate" Value="Carpeta: [1]" />
+    <String Id="ProgressTextRemoveIniValues" Value="Quitando entradas de archivos INI" />
+    <String Id="ProgressTextRemoveIniValuesTemplate" Value="Archivo: [1], sección: [2], clave: [3], valor: [4]" />
+    <String Id="ProgressTextRemoveODBC" Value="Quitando componentes ODBC" />
+    <String Id="ProgressTextRemoveRegistryValues" Value="Quitando valores del Registro del sistema" />
+    <String Id="ProgressTextRemoveRegistryValuesTemplate" Value="Clave: [1], nombre: [2]" />
+    <String Id="ProgressTextRemoveShortcuts" Value="Quitando accesos directos" />
+    <String Id="ProgressTextRemoveShortcutsTemplate" Value="Acceso directo: [1]" />
+    <String Id="ProgressTextRMCCPSearch" Value="Buscando productos certificados" />
+    <String Id="ProgressTextSelfRegModules" Value="Registrando módulos" />
+    <String Id="ProgressTextSelfRegModulesTemplate" Value="Archivo: [1], carpeta: [2]" />
+    <String Id="ProgressTextSelfUnregModules" Value="Eliminando módulos del Registro" />
+    <String Id="ProgressTextSelfUnregModulesTemplate" Value="Archivo: [1], carpeta: [2]" />
+    <String Id="ProgressTextSetODBCFolders" Value="Inicializando directorios ODBC" />
+    <String Id="ProgressTextStartServices" Value="Iniciando servicios" />
+    <String Id="ProgressTextStartServicesTemplate" Value="Servicio: [1]" />
+    <String Id="ProgressTextStopServices" Value="Deteniendo servicios" />
+    <String Id="ProgressTextStopServicesTemplate" Value="Servicio: [1]" />
+    <String Id="ProgressTextUnpublishComponents" Value="Cancelando la publicación de componentes calificados" />
+    <String Id="ProgressTextUnpublishComponentsTemplate" Value="Id. de componente: [1], calificador: [2]" />
+    <String Id="ProgressTextUnpublishFeatures" Value="Cancelando la publicación de características del producto" />
+    <String Id="ProgressTextUnpublishFeaturesTemplate" Value="Característica: [1]" />
+    <String Id="ProgressTextUnregisterClassInfo" Value="Eliminando del Registro los servidores de clases" />
+    <String Id="ProgressTextUnregisterClassInfoTemplate" Value="Id. de clase: [1]" />
+    <String Id="ProgressTextUnregisterComPlus" Value="Eliminando del Registro las aplicaciones y componentes COM+" />
+    <String Id="ProgressTextUnregisterComPlusTemplate" Value="Id. de aplicación: [1]{{, tipo de aplicación: [2]}}" />
+    <String Id="ProgressTextUnregisterExtensionInfo" Value="Eliminando del Registro los servidores de extensiones" />
+    <String Id="ProgressTextUnregisterExtensionInfoTemplate" Value="Extensión: [1]" />
+    <String Id="ProgressTextUnregisterFonts" Value="Eliminando del Registro las fuentes" />
+    <String Id="ProgressTextUnregisterFontsTemplate" Value="Fuente: [1]" />
+    <String Id="ProgressTextUnregisterMIMEInfo" Value="Eliminando del Registro la información MIME" />
+    <String Id="ProgressTextUnregisterMIMEInfoTemplate" Value="Tipo de contenido MIME: [1], extensión: [2]" />
+    <String Id="ProgressTextUnregisterProgIdInfo" Value="Eliminando del Registro los identificadores de programas" />
+    <String Id="ProgressTextUnregisterProgIdInfoTemplate" Value="ProgID: [1]" />
+    <String Id="ProgressTextUnregisterTypeLibraries" Value="Eliminando del Registro las bibliotecas de tipos" />
+    <String Id="ProgressTextUnregisterTypeLibrariesTemplate" Value="Id. de la biblioteca: [1]" />
+    <String Id="ProgressTextWriteEnvironmentStrings" Value="Actualizando cadenas de entorno" />
+    <String Id="ProgressTextWriteEnvironmentStringsTemplate" Value="Nombre: [1], valor: [2], acción [3]" />
+    <String Id="ProgressTextWriteIniValues" Value="Escribiendo valores de los archivos INI" />
+    <String Id="ProgressTextWriteIniValuesTemplate" Value="Archivo: [1], sección: [2], clave: [3], valor: [4]" />
+    <String Id="ProgressTextWriteRegistryValues" Value="Escribiendo valores del Registro del sistema" />
+    <String Id="ProgressTextWriteRegistryValuesTemplate" Value="Clave: [1], nombre: [2], valor: [3]" />
+    <String Id="ProgressTextAdvertise" Value="Anunciando aplicación" />
+    <String Id="ProgressTextGenerateScript" Value="Generando operaciones de script para la acción:" />
+    <String Id="ProgressTextGenerateScriptTemplate" Value="[1]" />
+    <String Id="ProgressTextInstallSFPCatalogFile" Value="Instalando catálogo del sistema" />
+    <String Id="ProgressTextInstallSFPCatalogFileTemplate" Value="Archivo: [1], dependencias: [2]" />
+    <String Id="ProgressTextMsiPublishAssemblies" Value="Publicando información de ensamblado" />
+    <String Id="ProgressTextMsiPublishAssembliesTemplate" Value="Contexto de aplicación:[1], nombre de ensamblado:[2]" />
+    <String Id="ProgressTextMsiUnpublishAssemblies" Value="Cancelando la publicación de información de ensamblado" />
+    <String Id="ProgressTextMsiUnpublishAssembliesTemplate" Value="Contexto de aplicación:[1], nombre de ensamblado:[2]" />
+    <String Id="ProgressTextRollback" Value="Revirtiendo la acción:" />
+    <String Id="ProgressTextRollbackTemplate" Value="[1]" />
+    <String Id="ProgressTextRollbackCleanup" Value="Quitando copias de seguridad" />
+    <String Id="ProgressTextRollbackCleanupTemplate" Value="Archivo: [1]" />
+    <String Id="ProgressTextUnmoveFiles" Value="Quitando archivos movidos" />
+    <String Id="ProgressTextUnmoveFilesTemplate" Value="Archivo: [1], directorio: [9]" />
+    <String Id="ProgressTextUnpublishProduct" Value="Cancelando la publicación de información del producto" />
+
+    <String Id="Error0" Value="{{Error irrecuperable: }}" />
+    <String Id="Error1" Value="{{Error [1]. }}" />
+    <String Id="Error2" Value="Advertencia [1]." />
+    <String Id="Error4" Value="Información [1]." />
+    <String Id="Error5" Value="El instalador encontró un error inesperado durante la instalación de este paquete. Esto puede indicar un problema con el paquete. El código de error es [1]. {{Los argumentos son: [2], [3], [4]}}" />
+    <String Id="Error7" Value="{{Disco lleno: }}" />
+    <String Id="Error8" Value="Acción [Time]: [1]. [2]" />
+    <String Id="Error9" Value="[ProductName]" />
+    <String Id="Error10" Value="{[2]}{, [3]}{, [4]}" />
+    <String Id="Error11" Value="Tipo de mensaje: [1], argumento: [2]" />
+    <String Id="Error12" Value="=== Registro iniciado: [Date] [Time] ===" />
+    <String Id="Error13" Value="=== Registro detenido: [Date] [Time] ===" />
+    <String Id="Error14" Value="La acción se inició a las [Time]: [1]." />
+    <String Id="Error15" Value="La acción terminó a las [Time]: [1]. Valor devuelto [2]." />
+    <String Id="Error16" Value="Quedan: {[1] minutos }{[2] segundos}" />
+    <String Id="Error17" Value="Memoria insuficiente. Cierre otras aplicaciones e inténtelo de nuevo." />
+    <String Id="Error18" Value="El instalador no responde." />
+    <String Id="Error19" Value="El instalador terminó antes de tiempo." />
+    <String Id="Error20" Value="Espere mientras Windows configura [ProductName]" />
+    <String Id="Error21" Value="Obteniendo información necesaria..." />
+    <String Id="Error22" Value="Quitando versiones anteriores de esta aplicación..." />
+    <String Id="Error23" Value="Preparándose para quitar versiones anteriores de esta aplicación..." />
+    <String Id="Error32" Value="La instalación de {[ProductName] } se completó correctamente." />
+    <String Id="Error33" Value="No se pudo instalar {[ProductName] }." />
+    <String Id="Error1101" Value="Error al leer el archivo: [2]. {{ Error del sistema [3].}} Compruebe que el archivo existe y que puede obtener acceso a él." />
+    <String Id="Error1301" Value="No se puede crear el archivo '[2]'. Ya existe un directorio con ese nombre. Cancele la instalación e intente realizarla en una ubicación distinta." />
+    <String Id="Error1302" Value="Inserte el disco: [2]" />
+    <String Id="Error1303" Value="El instalador no dispone de privilegios suficientes para obtener acceso al directorio [2]. La instalación no puede continuar. Inicie sesión como administrador o póngase en contacto con el administrador del sistema." />
+    <String Id="Error1304" Value="Error al escribir en el archivo [2]. Compruebe que dispone de acceso a ese directorio." />
+    <String Id="Error1305" Value="Error al leer el archivo: [2]. {{ Error del sistema [3].}} Compruebe que el archivo existe y que puede obtener acceso a él." />
+    <String Id="Error1306" Value="Otra aplicación tiene acceso exclusivo al archivo '[2]'. Cierre todas las demás aplicaciones y haga clic en Reintentar." />
+    <String Id="Error1307" Value="No hay suficiente espacio en disco para instalar el archivo [2]. Libere espacio y haga clic en Reintentar, o bien haga clic en Cancelar para salir." />
+    <String Id="Error1308" Value="No se encontró el archivo de origen [2]. Compruebe que el archivo existe y que tiene acceso a él." />
+    <String Id="Error1309" Value="Error al leer el archivo: [3]. {{ Error del sistema [2].}} Compruebe que el archivo existe y que puede obtener acceso a él." />
+    <String Id="Error1310" Value="Error al escribir en el archivo [3]. {{ Error del sistema [2].}} Compruebe que dispone de acceso a ese directorio." />
+    <String Id="Error1311" Value="No se encontró el archivo de origen {{(archivo .CAB)}} [2]. Compruebe que el archivo existe y que tiene acceso a él." />
+    <String Id="Error1312" Value="No se puede crear el directorio '[2]'. Ya existe un archivo con este nombre. Cambie el nombre del archivo o quítelo y haga clic en Reintentar, o bien haga clic en Cancelar para salir." />
+    <String Id="Error1313" Value="El volumen [2] no está disponible en este momento. Seleccione otro volumen." />
+    <String Id="Error1314" Value="La ruta de acceso especificada, '[2]', no está disponible." />
+    <String Id="Error1315" Value="No se puede escribir en la carpeta especificada: [2]." />
+    <String Id="Error1316" Value="Error de red al intentar leer el archivo: [2]" />
+    <String Id="Error1317" Value="Error al intentar crear el directorio: [2]" />
+    <String Id="Error1318" Value="Error de red al intentar crear el directorio: [2]" />
+    <String Id="Error1319" Value="Error de red al intentar abrir el archivo .CAB de origen: [2]" />
+    <String Id="Error1320" Value="La ruta de acceso especificada es demasiado larga: [2]" />
+    <String Id="Error1321" Value="El instalador no tiene suficientes privilegios para modificar el archivo [2]." />
+    <String Id="Error1322" Value="Una parte de la ruta de acceso a la carpeta '[2]' no es válida. Puede que esté vacía o que supere la longitud máxima permitida por el sistema." />
+    <String Id="Error1323" Value="La ruta de acceso a la carpeta '[2]' contiene palabras no válidas para rutas de acceso a carpetas." />
+    <String Id="Error1324" Value="La ruta de acceso a la carpeta '[2]' contiene un carácter no válido." />
+    <String Id="Error1325" Value="'[2]' no es un nombre corto de archivo válido." />
+    <String Id="Error1326" Value="Error al obtener la seguridad del archivo: [3] GetLastError: [2]" />
+    <String Id="Error1327" Value="Unidad no válida: [2]" />
+    <String Id="Error1328" Value="Error al aplicar la revisión al archivo [2]. Probablemente el archivo se ha actualizado por otros medios y esta revisión ya no puede modificarlo. Para obtener más información, póngase en contacto con el proveedor de la revisión. {{Error del sistema: [3]}}" />
+    <String Id="Error1329" Value="No se puede instalar un archivo necesario porque el archivo .CAB [2] no está firmado digitalmente. Puede ser un síntoma de que el archivo .CAB está dañado." />
+    <String Id="Error1330" Value="No se puede instalar un archivo necesario porque el archivo .CAB [2] tiene una firma digital no válida. Puede ser un síntoma de que el archivo .CAB está dañado.{{  WinVerifyTrust devolvió el error [3].}}" />
+    <String Id="Error1331" Value="No se pudo copiar correctamente el archivo [2]: error de CRC." />
+    <String Id="Error1332" Value="No se pudo mover correctamente el archivo [2]: error de CRC." />
+    <String Id="Error1333" Value="No se pudo aplicar correctamente la revisión al archivo [2]: error de CRC." />
+    <String Id="Error1334" Value="No se puede instalar el archivo '[2]' porque no se encuentra en el archivo .CAB '[3]'. Esto puede indicar un error en la red, un error de lectura del CD-ROM o un problema con este paquete." />
+    <String Id="Error1335" Value="El archivo .CAB '[2]' requerido por esta instalación está dañado y no puede usarse. Esto puede indicar un error en la red, un error de lectura del CD-ROM o un problema con este paquete." />
+    <String Id="Error1336" Value="Error al crear un archivo temporal necesario para completar esta instalación.{{  Carpeta: [3]. Código de error del sistema: [2]}}" />
+    <String Id="Error1401" Value="No se pudo crear la clave [2]. {{ Error del sistema [3].}} Compruebe que dispone de suficientes permisos de acceso a esa clave o póngase en contacto con el personal de soporte técnico." />
+    <String Id="Error1402" Value="No se pudo abrir la clave [2]. {{ Error del sistema [3].}} Compruebe que dispone de suficientes permisos de acceso a esa clave o póngase en contacto con el personal de soporte técnico." />
+    <String Id="Error1403" Value="No se pudo eliminar el valor [2] de la clave [3]. {{Error del sistema [4].}} Compruebe que dispone de suficientes permisos de acceso a esa clave o póngase en contacto con el personal de soporte técnico." />
+    <String Id="Error1404" Value="No se pudo eliminar la clave [2]. {{Error del sistema [3].}} Compruebe que dispone de suficientes permisos de acceso a esa clave o póngase en contacto con el personal de soporte técnico." />
+    <String Id="Error1405" Value="No se pudo leer el valor [2] de la clave [3]. {{Error del sistema [4].}} Compruebe que dispone de suficientes permisos de acceso a esa clave o póngase en contacto con el personal de soporte técnico." />
+    <String Id="Error1406" Value="No se pudo escribir el valor [2] en la clave [3]. {{Error del sistema [4].}} Compruebe que dispone de suficientes permisos de acceso a esa clave o póngase en contacto con el personal de soporte técnico." />
+    <String Id="Error1407" Value="No se pudieron obtener los nombres de los valores para la clave [2]. {{Error del sistema [3].}} Compruebe que dispone de suficientes permisos de acceso a esa clave o póngase en contacto con el personal de soporte técnico." />
+    <String Id="Error1408" Value="No se pudieron obtener los nombres de las subclaves de la clave [2]. {{Error del sistema [3].}} Compruebe que dispone de suficientes permisos de acceso a esa clave o póngase en contacto con el personal de soporte técnico." />
+    <String Id="Error1409" Value="No se pudo leer la información de seguridad de la clave [2]. {{Error del sistema [3].}} Compruebe que dispone de suficientes permisos de acceso a esa clave o póngase en contacto con el personal de soporte técnico." />
+    <String Id="Error1410" Value="No se pudo aumentar el espacio disponible en el Registro. Para instalar esta aplicación se requieren [2] KB de espacio disponible en el Registro." />
+    <String Id="Error1500" Value="Ya hay otra instalación en curso. Debe completar esa instalación antes de continuar con esta." />
+    <String Id="Error1501" Value="Error al obtener acceso a los datos protegidos. Asegúrese de que Windows Installer está configurado correctamente y vuelva a intentar la instalación." />
+    <String Id="Error1502" Value="El usuario '[2]' ha iniciado previamente una instalación del producto '[3]'. Ese usuario deberá ejecutar de nuevo esa instalación para poder usar el producto. Ahora continuará la instalación actual." />
+    <String Id="Error1503" Value="El usuario '[2]' ha iniciado previamente una instalación del producto '[3]'. Ese usuario deberá ejecutar de nuevo esa instalación para poder usar el producto." />
+    <String Id="Error1601" Value="Espacio en disco insuficiente -- Volumen: '[2]'; espacio necesario: [3] KB; espacio disponible: [4] KB. Libere espacio en disco e inténtelo de nuevo." />
+    <String Id="Error1602" Value="¿Está seguro de que desea cancelar?" />
+    <String Id="Error1603" Value="El archivo [2][3] está siendo utilizado{ por el siguiente proceso: nombre: [4], id.: [5], título de ventana: '[6]'}. Cierre la aplicación e inténtelo de nuevo." />
+    <String Id="Error1604" Value="El producto [2] ya está instalado, lo que impide que se instale este producto, puesto que ambos son incompatibles entre sí." />
+    <String Id="Error1605" Value="Espacio en disco insuficiente en el volumen '[2]' para continuar la instalación con recuperación habilitada. Se requieren [3] KB, pero solo [4] KB están disponibles. Haga clic en Ignorar para continuar con la instalación sin guardar la información de recuperación, haga clic en Reintentar para comprobar el espacio disponible de nuevo o haga clic en Cancelar para salir de la instalación." />
+    <String Id="Error1606" Value="No se pudo obtener acceso a la ubicación de red [2]." />
+    <String Id="Error1607" Value="Se deben cerrar las siguientes aplicaciones antes de continuar con la instalación:" />
+    <String Id="Error1608" Value="No se encontró ningún producto compatible instalado en el equipo para poder instalar este producto." />
+    <String Id="Error1609" Value="Error al aplicar la configuración de seguridad. [2] no es un usuario o grupo válido. Es posible que haya un problema con el paquete o no se pueda conectar al controlador de dominio en la red. Compruebe la conexión de red y haga clic en Reintentar, o haga clic en Cancelar para terminar la instalación. {{No se encuentra el SID del usuario, error del sistema [3]}}" />
+    <String Id="Error1701" Value="La clave [2] no es válida. Compruebe que ha escrito la clave correcta." />
+    <String Id="Error1702" Value="El instalador debe reiniciar el sistema para que la configuración de [2] pueda continuar. Haga clic en Sí para reiniciar el sistema ahora o No si pretende reiniciarlo manualmente más tarde." />
+    <String Id="Error1703" Value="Debe reiniciar el sistema para que los cambios de configuración efectuados en [2] surtan efecto. Haga clic en Sí para reiniciar el sistema ahora o elija No si tiene previsto reiniciarlo manualmente más tarde." />
+    <String Id="Error1704" Value="Actualmente hay una instalación de [2] suspendida. Para continuar debe deshacer los cambios realizados por esa instalación. ¿Desea deshacer los cambios?" />
+    <String Id="Error1705" Value="Ya hay una instalación anterior de este producto en curso. Para continuar debe deshacer los cambios realizados por esa instalación. ¿Desea deshacer los cambios?" />
+    <String Id="Error1706" Value="No se encuentra un paquete de instalación del producto [2]. Vuelva a intentar la instalación usando una copia válida del paquete de instalación &quot;[3]&quot;." />
+    <String Id="Error1707" Value="La instalación se completó correctamente." />
+    <String Id="Error1708" Value="No se puede realizar la instalación." />
+    <String Id="Error1709" Value="Producto: [2] -- [3]" />
+    <String Id="Error1710" Value="Puede restaurar el equipo a su estado anterior o continuar con la instalación más tarde. ¿Desea restaurar el equipo?" />
+    <String Id="Error1711" Value="Error al escribir la información de instalación en el disco. Asegúrese de que dispone de suficiente espacio en disco y haga clic en Reintentar, o bien haga clic en Cancelar para terminar la instalación." />
+    <String Id="Error1712" Value="No se encontraron uno o varios archivos necesarios para restaurar el equipo a su estado anterior. No es posible realizar la restauración." />
+    <String Id="Error1713" Value="[2] no puede instalar uno de los productos necesarios. Póngase en contacto con el grupo de soporte técnico. {{Error del sistema: [3].}}" />
+    <String Id="Error1714" Value="No se puede quitar la versión anterior de [2]. Póngase en contacto con el grupo de soporte técnico. {{Error del sistema: [3].}}" />
+    <String Id="Error1715" Value="Instalado [2]" />
+    <String Id="Error1716" Value="Configurado [2]" />
+    <String Id="Error1717" Value="Quitado [2]" />
+    <String Id="Error1718" Value="La directiva de firmas digitales rechazó el archivo [2]." />
+    <String Id="Error1719" Value="No se pudo obtener acceso al servicio Windows Installer. Es posible que esto ocurra si está ejecutando Windows en modo seguro, o si Windows Installer no está correctamente instalado. Póngase en contacto con el personal de soporte técnico para obtener asistencia." />
+    <String Id="Error1720" Value="Hay un problema con este paquete de Windows Installer. No se pudo ejecutar un script necesario para completar la instalación. Póngase en contacto con el personal de soporte técnico o con el proveedor del paquete. {{Acción personalizada [2], error de script [3], [4]: [5] línea [6], columna [7], [8] }}" />
+    <String Id="Error1721" Value="Hay un problema con este paquete de Windows Installer. No se pudo ejecutar un programa requerido para completar esta instalación. Póngase en contacto con el personal de soporte técnico o el proveedor del paquete. {{Acción: [2], ubicación: [3], comando: [4] }}" />
+    <String Id="Error1722" Value="Hay un problema con este paquete de Windows Installer. Un programa ejecutado como parte de la instalación no finalizó como se esperaba. Póngase en contacto con el personal de soporte técnico o con el proveedor del paquete. {{Acción [2], ubicación: [3], comando: [4] }}" />
+    <String Id="Error1723" Value="Hay un problema con este paquete de Windows Installer. No se pudo ejecutar un archivo DLL necesario para completar la instalación. Póngase en contacto con el personal de soporte técnico o con el proveedor del paquete. {{Acción: [2], entrada: [3], biblioteca: [4] }}" />
+    <String Id="Error1724" Value="La eliminación se completó correctamente." />
+    <String Id="Error1725" Value="Error en la eliminación." />
+    <String Id="Error1726" Value="El anuncio se completó correctamente." />
+    <String Id="Error1727" Value="Error al anunciar." />
+    <String Id="Error1728" Value="La configuración se completó correctamente." />
+    <String Id="Error1729" Value="Error en la configuración." />
+    <String Id="Error1730" Value="Debe ser un administrador para quitar esta aplicación. Para quitarla, inicie sesión como administrador o póngase en contacto con el grupo de soporte técnico para recibir ayuda." />
+    <String Id="Error1731" Value="El paquete de instalación de origen del producto [2] no está sincronizado con el paquete del cliente. Vuelva a realizar la instalación utilizando una copia válida del paquete de instalación '[3]'." />
+    <String Id="Error1732" Value="Debe reiniciar el equipo para completar la instalación de [2]. Otros usuarios tienen una sesión abierta en este equipo actualmente y es posible que pierdan su trabajo si lo reinicia. ¿Desea reiniciar ahora?" />
+    <String Id="Error1801" Value="La ruta de acceso [2] no es válida. Escriba una ruta de acceso válida." />
+    <String Id="Error1802" Value="Memoria insuficiente. Cierre otras aplicaciones e inténtelo de nuevo." />
+    <String Id="Error1803" Value="No hay ningún disco en la unidad [2]. Inserte uno y haga clic en Reintentar, o bien haga clic en Cancelar para volver al volumen previamente seleccionado." />
+    <String Id="Error1804" Value="No hay ningún disco en la unidad [2]. Inserte uno y haga clic en Reintentar, o bien haga clic en Cancelar para volver al cuadro de diálogo Examinar y seleccionar un volumen distinto." />
+    <String Id="Error1805" Value="La carpeta [2] no existe. Escriba una ruta de acceso a una carpeta existente." />
+    <String Id="Error1806" Value="No dispone de privilegios suficientes para leer esta carpeta." />
+    <String Id="Error1807" Value="No se pudo determinar una carpeta de destino válida para la instalación." />
+    <String Id="Error1901" Value="Error al intentar leer la base de datos de instalación de origen: [2]." />
+    <String Id="Error1902" Value="Programando la operación de reinicio: se está cambiando el nombre del archivo [2] a [3]. Para completar la operación se debe reiniciar el equipo." />
+    <String Id="Error1903" Value="Programando la operación de reinicio: se está eliminando el archivo [2]. Para completar la operación se debe reiniciar el equipo." />
+    <String Id="Error1904" Value="No se pudo registrar el módulo [2]. HRESULT [3]. Póngase en contacto con el personal de soporte técnico." />
+    <String Id="Error1905" Value="No se pudo eliminar el módulo [2] del Registro. HRESULT [3]. Póngase en contacto con el personal de soporte técnico." />
+    <String Id="Error1906" Value="No se pudo almacenar el paquete [2] en la memoria caché. Error: [3]. Póngase en contacto con el personal de soporte técnico." />
+    <String Id="Error1907" Value="No se pudo registrar la fuente [2]. Compruebe que dispone de suficientes permisos para instalar fuentes y que el sistema admite esta fuente." />
+    <String Id="Error1908" Value="No se pudo eliminar del Registro la fuente [2]. Compruebe que dispone de suficientes permisos para quitar fuentes." />
+    <String Id="Error1909" Value="No se pudo crear el acceso directo [2]. Compruebe que la carpeta de destino existe y que puede obtener acceso a ella." />
+    <String Id="Error1910" Value="No se pudo quitar el acceso directo [2]. Compruebe que el archivo de acceso directo existe y que puede obtener acceso a él." />
+    <String Id="Error1911" Value="No se pudo registrar la biblioteca de tipos para el archivo [2]. Póngase en contacto con el personal de soporte técnico." />
+    <String Id="Error1912" Value="No se pudo eliminar del Registro la biblioteca de tipos del archivo [2]. Póngase en contacto con el personal de soporte técnico." />
+    <String Id="Error1913" Value="No se pudo actualizar el archivo INI [2][3]. Compruebe que el archivo existe y que tiene acceso a él." />
+    <String Id="Error1914" Value="No se pudo programar el archivo [2] para que reemplace al archivo [3] cuando se reinicie el sistema. Compruebe que dispone de permisos de escritura para el archivo [3]." />
+    <String Id="Error1915" Value="Error al quitar el administrador de controladores ODBC; error de ODBC [2]: [3]. Póngase en contacto con el personal de soporte técnico." />
+    <String Id="Error1916" Value="Error al instalar el administrador de controladores ODBC; error de ODBC [2]: [3]. Póngase en contacto con el personal de soporte técnico." />
+    <String Id="Error1917" Value="Error al quitar el controlador ODBC [4]; error de ODBC [2]: [3]. Compruebe que dispone de suficientes privilegios para quitar controladores ODBC." />
+    <String Id="Error1918" Value="Error al instalar el controlador ODBC [4]; error de ODBC [2]: [3]. Compruebe que el archivo [4] existe y que puede obtener acceso a él." />
+    <String Id="Error1919" Value="Error al configurar el origen de datos de ODBC [4]; error de ODBC [2]: [3]. Compruebe que el archivo [4] existe y que puede obtener acceso a él." />
+    <String Id="Error1920" Value="No se pudo iniciar el servicio '[2]' ([3]). Compruebe que dispone de suficientes privilegios para iniciar servicios del sistema." />
+    <String Id="Error1921" Value="No se pudo detener el servicio '[2]' ([3]). Compruebe que dispone de suficientes privilegios para detener servicios del sistema." />
+    <String Id="Error1922" Value="No se pudo eliminar el servicio '[2]' ([3]). Compruebe que dispone de suficientes privilegios para quitar servicios del sistema." />
+    <String Id="Error1923" Value="No se pudo instalar el servicio '[2]' ([3]). Compruebe que dispone de suficientes privilegios para instalar servicios del sistema." />
+    <String Id="Error1924" Value="No se pudo actualizar la variable de entorno '[2]'. Compruebe que dispone de suficientes privilegios para modificar variables de entorno." />
+    <String Id="Error1925" Value="No dispone de privilegios suficientes para completar esta instalación para todos los usuarios del equipo. Inicie sesión como administrador y vuelva a ejecutar la instalación." />
+    <String Id="Error1926" Value="No se pudo establecer la seguridad del archivo '[3]'. Error: [2]. Compruebe que dispone de suficientes privilegios para modificar los permisos de seguridad de este archivo." />
+    <String Id="Error1927" Value="Los servicios de componentes (COM+ 1.0) no están instalados en este sistema. Estos servicios de componentes son necesarios para que la instalación se complete correctamente. Encontrará dichos servicios en Windows 2000." />
+    <String Id="Error1928" Value="Error al registrar la aplicación COM+. Póngase en contacto con el personal de soporte técnico para obtener más información." />
+    <String Id="Error1929" Value="Error al eliminar la aplicación COM+ del Registro. Póngase en contacto con el personal de soporte técnico para obtener más información." />
+    <String Id="Error1930" Value="No se pudo cambiar la descripción del servicio &quot;[2]&quot; ([3])." />
+    <String Id="Error1931" Value="El servicio Windows Installer no puede actualizar el archivo de sistema [2] porque está protegido por Windows. Puede que necesite actualizar el sistema operativo para que este programa funcione correctamente. {{Versión de paquete: [3], versión protegida del sistema operativo: [4]}}" />
+    <String Id="Error1932" Value="El servicio Windows Installer no puede actualizar el archivo protegido de Windows [2]. {{Versión de paquete: [3], versión protegida del SO: [4], error SFP: [5]}}" />
+    <String Id="Error1933" Value="El servicio Windows Installer no puede actualizar uno o varios de los archivos protegidos de Windows. {{Error SFP: [2]. Lista de archivos protegidos:\r\n[3]}}" />
+    <String Id="Error1934" Value="Las instalaciones de usuario están deshabilitadas debido a la directiva del equipo." />
+    <String Id="Error1935" Value="Error durante la instalación del ensamblado '[6]'. Consulte la Ayuda y soporte técnico para obtener más información. HRESULT: [3]. {{interfaz de ensamblado: [4], función: [5], componente: [2]}}" />
+    <String Id="Error1936" Value="Error al instalar el ensamblado '[6]'. El ensamblado no tiene un nombre seguro o no está firmado con la longitud de clave mínima. HRESULT: [3]. {{interfaz de ensamblado: [4], función: [5], componente: [2]}}" />
+    <String Id="Error1937" Value="Error al instalar el ensamblado '[6]'. No se pudo comprobar la firma o el catálogo, o no son válidos. HRESULT: [3]. {{interfaz de ensamblado: [4], función: [5], componente: [2]}}" />
+    <String Id="Error1938" Value="Error al instalar el ensamblado '[6]'. No se encontró uno o más módulos del ensamblado. HRESULT: [3]. {{interfaz de ensamblado: [4], función: [5], componente: [2]}}" />
+
+    <String Id="UITextbytes" Value="Bytes" />
+    <String Id="UITextGB" Value="GB" />
+    <String Id="UITextKB" Value="KB" />
+    <String Id="UITextMB" Value="MB" />
+    <String Id="UITextMenuAbsent" Value="La característica completa no estará disponible." />
+    <String Id="UITextMenuAdvertise" Value="La característica se instalará cuando se solicite." />
+    <String Id="UITextMenuAllCD" Value="La característica completa se instalará para ejecutarse desde el CD." />
+    <String Id="UITextMenuAllLocal" Value="La característica completa se instalará en la unidad de disco duro local." />
+    <String Id="UITextMenuAllNetwork" Value="La característica completa se instalará para ejecutarse desde la red." />
+    <String Id="UITextMenuCD" Value="Se instalará para ejecutarse desde el CD." />
+    <String Id="UITextMenuLocal" Value="Se instalará en la unidad de disco duro local." />
+    <String Id="UITextMenuNetwork" Value="Se instalará para ejecutarse desde la red." />
+    <String Id="UITextNewFolder" Value="Carpeta|Carpeta nueva" />
+    <String Id="UITextScriptInProgress" Value="Obteniendo información necesaria..." />
+    <String Id="UITextSelAbsentAbsent" Value="Esta característica no se instalará." />
+    <String Id="UITextSelAbsentAdvertise" Value="Esta característica se configurará para instalarse cuando se solicite." />
+    <String Id="UITextSelAbsentCD" Value="Esta característica se instalará para ejecutarse desde el CD." />
+    <String Id="UITextSelAbsentLocal" Value="Esta característica se instalará en la unidad de disco duro local." />
+    <String Id="UITextSelAbsentNetwork" Value="Esta característica se instalará para ejecutarse desde la red." />
+    <String Id="UITextSelAdvertiseAbsent" Value="Esta característica dejará de estar disponible." />
+    <String Id="UITextSelAdvertiseAdvertise" Value="Se instalará cuando se solicite." />
+    <String Id="UITextSelAdvertiseCD" Value="Esta característica estará disponible para ejecutarse desde el CD." />
+    <String Id="UITextSelAdvertiseLocal" Value="Esta característica se instalará en la unidad de disco duro local." />
+    <String Id="UITextSelAdvertiseNetwork" Value="Esta característica estará disponible para ejecutarse desde la red." />
+    <String Id="UITextSelCDAbsent" Value="Esta característica se desinstalará por completo y no podrá ejecutarla desde el CD." />
+    <String Id="UITextSelCDAdvertise" Value="Esta característica dejará de ejecutarse desde el CD y se instalará cuando se solicite." />
+    <String Id="UITextSelCDCD" Value="Esta característica continuará ejecutándose desde el CD." />
+    <String Id="UITextSelCDLocal" Value="Esta característica dejará de ejecutarse desde el CD y se instalará en la unidad de disco duro local." />
+    <String Id="UITextSelChildCostNeg" Value="Esta característica libera [1] del disco duro." />
+    <String Id="UITextSelChildCostPos" Value="Esta característica necesita [1] del disco duro." />
+    <String Id="UITextSelCostPending" Value="Calculando el espacio necesario para esta característica..." />
+    <String Id="UITextSelLocalAbsent" Value="Esta característica se quitará por completo." />
+    <String Id="UITextSelLocalAdvertise" Value="Esta característica se quitará del disco duro local, pero se configurará para instalarse cuando se solicite." />
+    <String Id="UITextSelLocalCD" Value="Esta característica se quitará de la unidad de disco duro local, pero podrá ejecutarse desde el CD." />
+    <String Id="UITextSelLocalLocal" Value="Esta característica permanecerá en la unidad de disco duro local." />
+    <String Id="UITextSelLocalNetwork" Value="Esta característica se quitará de la unidad de disco duro local, pero podrá ejecutarse desde la red." />
+    <String Id="UITextSelNetworkAbsent" Value="Esta característica se desinstalará por completo y no podrá ejecutarla desde la red." />
+    <String Id="UITextSelNetworkAdvertise" Value="Esta característica dejará de ejecutarse desde la red y se instalará cuando se solicite." />
+    <String Id="UITextSelNetworkLocal" Value="Esta característica dejará de ejecutarse desde la red y se instalará en la unidad de disco duro local." />
+    <String Id="UITextSelNetworkNetwork" Value="Esta característica se podrá ejecutar desde la red." />
+    <String Id="UITextSelParentCostNegNeg" Value="Esta característica libera [1] del disco duro. Tiene [2] de [3] subcaracterísticas seleccionadas. Las subcaracterísticas liberan [4] del disco duro." />
+    <String Id="UITextSelParentCostNegPos" Value="Esta característica libera [1] del disco duro. Tiene [2] de [3] subcaracterísticas seleccionadas. Las subcaracterísticas necesitan [4] del disco duro." />
+    <String Id="UITextSelParentCostPosNeg" Value="Esta característica necesita [1] del disco duro. Tiene [2] de [3] subcaracterísticas seleccionadas. Las subcaracterísticas liberan [4] del disco duro." />
+    <String Id="UITextSelParentCostPosPos" Value="Esta característica necesita [1] del disco duro. Tiene [2] de [3] subcaracterísticas seleccionadas. Las subcaracterísticas necesitan [4] del disco duro." />
+    <String Id="UITextTimeRemaining" Value="Quedan: {[1] minutos }{[2] segundos}" />
+    <String Id="UITextVolumeCostAvailable" Value="Disponible" />
+    <String Id="UITextVolumeCostDifference" Value="Diferencia" />
+    <String Id="UITextVolumeCostRequired" Value="Necesario" />
+    <String Id="UITextVolumeCostSize" Value="Tamaño del disco" />
+    <String Id="UITextVolumeCostVolume" Value="Volumen" />
+</WixLocalization>

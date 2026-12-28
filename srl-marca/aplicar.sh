@@ -78,6 +78,9 @@ reemplazar "$W" '<String Id="SC_Client" Value="RustDesk" />' "<String Id=\"SC_Cl
 reemplazar "$W" '<String Id="SC_Client_Desc" Value="Start RustDesk\." />' "<String Id=\"SC_Client_Desc\" Value=\"Abrir $NOMBRE_VISIBLE.\" />" "descripción del acceso directo"
 reemplazar "$W" '<String Id="SC_Client_Tray" Value="RustDesk Tray" />' "<String Id=\"SC_Client_Tray\" Value=\"$NOMBRE_VISIBLE (bandeja)\" />" "acceso de inicio (bandeja)"
 
+echo "== 2b2. Instalador en español (srl-marca/instalador) — #4461"
+python3 "$AQUI/instalador/espanol.py" "$SRC/res/msi/Package/Language" || exit 1
+
 echo "== 2c. Nombre en «Agregar o quitar programas» de Windows (res/msi/Package) — #4201"
 # Desde 1.5.x la lista de programas toma el NOMBRE DEL PAQUETE MSI (registro nativo). Se cambia solo ese Name:
 # $(var.Product) sigue siendo APP_NAME (de él salen el .exe, el servicio, las carpetas y el UpgradeCode), y la

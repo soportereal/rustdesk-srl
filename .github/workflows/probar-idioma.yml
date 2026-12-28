@@ -1,0 +1,44 @@
+# TEMPORAL (#4461): arma el instalador con las piezas ya publicadas, sin firmar, y fotografía sus pantallas.
+name: Probar idioma del instalador
+on:
+  push:
+    branches: [ espanol-4461 ]
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: srl }
+      - uses: actions/checkout@v4
+        with: { repository: rustdesk/rustdesk, ref: 1.5.3, submodules: recursive, path: code }
+      - shell: bash
+        run: PYTHONUTF8=1 bash srl/srl-marca/aplicar.sh code
+      - uses: microsoft/setup-msbuild@v2
+      - shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'; $env:PYTHONUTF8 = 1
+          Invoke-WebRequest 'https://soportereal.com/software/factupos-app/windows/Factupos-SoporteRemoto.msi' -OutFile base.msi
+          Start-Process msiexec -ArgumentList '/a', "`"$pwd\base.msi`"", '/qn', "TARGETDIR=`"$pwd\x`"" -Wait
+          $exe = Get-ChildItem x -Recurse -Filter 'Soporte Remoto Factupos.exe' | Select-Object -First 1
+          Copy-Item $exe.Directory.FullName code/rustdesk -Recurse
+          srl/srl-marca/actualizacion/compilar.ps1 "$pwd\code\rustdesk\FactuPOS-Actualizacion.exe"
+          cd code/res/msi
+          (Get-Content preprocess.py -Raw).Replace('f"{dist_app} {args}"', 'f"\"{dist_app}\" {args}"') | Set-Content preprocess.py -NoNewline
+          python preprocess.py --arp -d ../../rustdesk --app-name 'Soporte Remoto Factupos' -v 1.5.3; if ($LASTEXITCODE) { throw 'preprocess' }
+          nuget restore msi.sln; msbuild msi.sln -v:m -p:Configuration=Release -p:Platform=x64 /p:TargetVersion=Windows10; if ($LASTEXITCODE) { throw 'msbuild' }
+          Copy-Item Package/bin/x64/Release/en-us/Package.msi ../../../nuevo.msi
+      - shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          New-Item -ItemType Directory fotos | Out-Null
+          function Foto($n) { Start-Sleep 3; $r = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = [Drawing.Bitmap]::new($r.Width, $r.Height); $g = [Drawing.Graphics]::FromImage($b); $g.CopyFromScreen(0, 0, 0, 0, $b.Size); $b.Save("$pwd\fotos\$n.png") }
+          Start-Process msiexec "/i `"$pwd\nuevo.msi`""; Start-Sleep 8; $w = New-Object -ComObject WScript.Shell
+          "ventana: $((Get-Process msiexec | Where-Object MainWindowTitle).MainWindowTitle)"
+          $w.AppActivate((Get-Process msiexec | Where-Object MainWindowTitle | Select-Object -First 1).Id) | Out-Null
+          Foto 1; $w.SendKeys('{ENTER}'); Foto 2; $w.SendKeys('%a'); Start-Sleep 1; Foto 3; $w.SendKeys('%s'); Foto 4; $w.SendKeys('%s'); Foto 5; $w.SendKeys('%i'); Start-Sleep 25; Foto 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: fotos, path: fotos, retention-days: 1 }
