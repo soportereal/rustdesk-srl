@@ -77,7 +77,8 @@ static partial class Actualizacion
                 else
                 {
                     if (!string.Equals(Assembly.GetExecutingAssembly().Location, Exe, StringComparison.OrdinalIgnoreCase)) return 3;
-                    Limpiar();
+                    // Si la limpieza no pudo terminar, se sigue recibiendo versiones nuevas; menos a mitad del cambio de ID
+                    try { Limpiar(); } catch (Parar e) { Anotar(e.Message); if (File.Exists(Paso) && File.ReadAllText(Paso).StartsWith("pasando")) return 1; }
                     Revisar(que == "--ahora");
                 }
                 return 0;

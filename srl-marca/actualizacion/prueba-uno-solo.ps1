@@ -9,7 +9,7 @@ $Cfg = "$env:windir\ServiceProfiles\LocalService\AppData\Roaming"
 $malas = 0
 function Vale([string]$que, [bool]$ok, $dato = '') { if ($ok) { "  OK   $que" } else { $script:malas++; "  MAL  $que  [$dato]" } }
 function IdDe([string]$e) { for ($i = 0; $i -lt 5; $i++) { $r = (& $e --get-id | Out-String).Trim(); if ($r -match '^\d{6,12}$') { return $r }; Start-Sleep 3 }; '' }
-function Entradas { Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -in $App, 'FactuPOS Soporte', $V } }
+function Entradas { Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -in $App, 'FactuPOS Soporte', $V -or $_.PSChildName -in $V } }
 function Servicio([string]$n) { "$((Get-Service $n -ErrorAction SilentlyContinue).Status)" }
 function Registro { if (Test-Path "$Dir\registro.txt") { Get-Content "$Dir\registro.txt" -Encoding UTF8 } }
 function Tarea { Start-ScheduledTask 'FactuPOS Actualizacion' }
@@ -75,7 +75,8 @@ elseif ($Parte -eq 'carpeta') {
         if ($paso -eq 'pasando') { Vale 'y el viejo sigue ahí' (Test-Path $Viejo) }
         Tarea
     }
-    Espera; Queda $De
+    # el desinstalador de Windows sigue solo aunque maten al que lo llamó: si todavía está en eso, se termina a la vuelta siguiente
+    Espera; Tarea; Espera; Queda $De
 }
 elseif ($Parte -eq 'ajeno') {
     Espera; Vale 'sigue instalado y andando' ((Test-Path $Viejo) -and (Servicio $V) -eq 'Running'); Vale 'con su ID' ((IdDe $Viejo) -eq $Mio)

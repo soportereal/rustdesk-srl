@@ -42,7 +42,7 @@ static partial class Actualizacion
         if (s == null) return;
         string[] paso = File.Exists(Paso) ? File.ReadAllText(Paso).Trim().Split('|') : new string[0];   // paso|nombre|ID
         if (paso.Length != 3) paso = null;
-        var v = Buscar(s);
+        var v = Buscar(s, paso != null && paso[0] == "quitando");
         if (v.Count == 0 && paso == null) return;
         if (File.Exists(Fallas) && File.ReadAllText(Fallas).Trim() == s.Version + "|3") return;
         foreach (var x in v) LibreDe(x.Nombre);
@@ -58,10 +58,11 @@ static partial class Actualizacion
                 bool seguia = de != null;
                 if (!seguia)
                 {
-                    de = otros.OrderByDescending(x => Anda(x.Nombre)).ThenByDescending(x => Tocada(x.Nombre)).First();
+                    if (otros.All(x => x.Carpeta == "")) throw new Parar("hay un renglón viejo en Windows sin su programa: no se toca");
+                    de = otros.Where(x => x.Carpeta != "").OrderByDescending(x => Anda(x.Nombre)).ThenByDescending(x => Tocada(x.Nombre)).First();
                     id = IdDe(de.Exe);
                     if (id == "") throw new Parar("no se pudo leer el ID de «" + de.Nombre + "»: no se toca");
-                    foreach (var x in otros.Where(x => x != de)) Anotar("había otro Soporte: «" + x.Nombre + "», ID " + IdDe(x.Exe));
+                    foreach (var x in otros.Where(x => x != de && x.Carpeta != "")) Anotar("había otro Soporte: «" + x.Nombre + "», ID " + IdDe(x.Exe));
                 }
                 Pasar(s, de, id, seguia);
             }
@@ -71,7 +72,7 @@ static partial class Actualizacion
         }
         foreach (var x in v) Quitar(x);
         string mal = Quedo(s.Version, id);
-        var quedan = Buscar(s);
+        var quedan = Buscar(s, true);
         if (mal != null) throw new Parar("se quitó el viejo, pero el nuevo: " + mal);
         if (quedan.Count > 0) throw new Parar("todavía queda «" + quedan[0].Nombre + "» en " + quedan[0].Carpeta);
         File.Delete(Paso); File.Delete(Fallas);
@@ -81,9 +82,10 @@ static partial class Actualizacion
 
     // ── Buscar ──
     /** Registro de 64 y de 32 bits, servicios y Archivos de programa. Solo lo que de verdad es nuestro. */
-    static List<Viejo> Buscar(Soporte nuevo)
+    /** quitando = ya se sabe que el común era nuestro: se busca también lo que quedó a medias. */
+    static List<Viejo> Buscar(Soporte nuevo, bool quitando)
     {
-        var r = new List<Viejo>();
+        var r = new List<Viejo>(); var paquetes = new List<Viejo>();   // un .msi no siempre dice en qué carpeta está
         var nombres = Anteriores.Concat(new[] { App, Comun }).ToArray();
         string aca = Llano(nuevo.Carpeta);
         Action<string, string, string, bool, bool> suma = (nombre, carpeta, clave, nativa, msi) =>
@@ -106,6 +108,8 @@ static partial class Actualizacion
                         string nombre = nombres.FirstOrDefault(x => Igual(x, n) || Igual(x, visto)) ?? (Igual(visto, "FactuPOS Soporte") ? App : null);
                         if (nombre == null) continue;
                         bool msi = c.GetValue("WindowsInstaller") is int && (int)c.GetValue("WindowsInstaller") == 1 && n.StartsWith("{");
+                        if (msi && Igual(nombre, App)) continue;         // de esos se encarga el instalador: es el mismo producto
+                        if (msi) { paquetes.Add(new Viejo { Nombre = nombre, Clave = n, Nativa = nativa, EsMsi = true, Carpeta = "" }); continue; }
                         string donde = c.GetValue("InstallLocation") as string;
                         if (string.IsNullOrWhiteSpace(donde)) donde = DelExe(c.GetValue("DisplayIcon") as string);
                         if (string.IsNullOrWhiteSpace(donde)) foreach (var p in Programas()) suma(nombre, Path.Combine(p, nombre), n, nativa, msi);
@@ -115,6 +119,13 @@ static partial class Actualizacion
         {
             suma(n, DelExe(Servicio(n)), null, true, false);
             foreach (var p in Programas()) suma(n, Path.Combine(p, n), null, true, false);
+        }
+        foreach (var q in paquetes)
+        {
+            string donde = Llano(Producto(q.Clave, "InstallLocation"));
+            var suyo = r.FirstOrDefault(x => Igual(x.Nombre, q.Nombre) && !x.EsMsi && (donde == "" || Igual(x.Carpeta, donde)));
+            if (suyo != null) { suyo.Clave = q.Clave; suyo.Nativa = q.Nativa; suyo.EsMsi = true; }
+            else if (!Igual(q.Nombre, Comun) || quitando) r.Add(q);  // quedó solo su renglón en Windows
         }
         return r;
     }
@@ -229,14 +240,16 @@ static partial class Actualizacion
             }
             else try { Correr(x.Exe, "--uninstall", 120); } catch (Exception e) { Anotar("el desinstalador de «" + x.Nombre + "»: " + e.Message); }
             Parar_(x.Nombre);
-            if (Igual(Llano(DelExe(Servicio(x.Nombre))), x.Carpeta)) Correr(Sistema("sc.exe"), "delete \"" + x.Nombre + "\"", 60);
+            if (Servicio(x.Nombre) != "") Correr(Sistema("sc.exe"), "delete \"" + x.Nombre + "\"", 60);
             string publico = Environment.GetEnvironmentVariable("PUBLIC") ?? @"C:\Users\Public", menu = Path.Combine(Environment.GetEnvironmentVariable("ProgramData"), @"Microsoft\Windows\Start Menu\Programs");
             foreach (var f in new[] { Path.Combine(publico, "Desktop", x.Nombre + ".lnk"), Path.Combine(menu, x.Nombre + ".lnk"), Path.Combine(menu, "Startup", x.Nombre + " Tray.lnk") }) File.Delete(f);
             if (Directory.Exists(Path.Combine(menu, x.Nombre))) Directory.Delete(Path.Combine(menu, x.Nombre), true);
         }
-        Matar(x.Carpeta);
+        if (x.Carpeta != "") Matar(x.Carpeta);
         if (x.Clave != null && !x.EsMsi) using (var k = Vista(x.Nativa).OpenSubKey(Desinstalar_, true)) k.DeleteSubKeyTree(x.Clave, false);
-        if (!Directory.Exists(x.Carpeta)) return;
+        if (!x.MismoNombre) foreach (bool nativa in new[] { true, false })   // el renglón que deja además del suyo
+                using (var k = Vista(nativa).OpenSubKey(Desinstalar_, true)) if (k != null) k.DeleteSubKeyTree(x.Nombre, false);
+        if (x.Carpeta == "" || !Directory.Exists(x.Carpeta)) return;
         foreach (var f in Directory.GetFiles(x.Carpeta, "*", SearchOption.AllDirectories)) { File.SetAttributes(f, FileAttributes.Normal); Borrar(f); }
         try { Directory.Delete(x.Carpeta, true); } catch (IOException) { MoveFileEx(x.Carpeta, null, 4); } catch (UnauthorizedAccessException) { MoveFileEx(x.Carpeta, null, 4); }
     }
