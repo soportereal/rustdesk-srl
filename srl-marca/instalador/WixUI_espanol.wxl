@@ -101,7 +101,7 @@
     <String Id="InstallDirDlg_Title" Value="Instalación de [ProductName]" />
     <String Id="InstallDirDlgChange" Value="&amp;Cambiar..." />
     <String Id="InstallDirDlgTitle" Value="{\WixUI_Font_Title}Carpeta de destino" />
-    <String Id="InstallDirDlgDescription" Value="Haga clic en Siguiente para realizar la instalación en la carpeta predeterminada o en Cambiar para elegir otra carpeta." />
+    <String Id="InstallDirDlgDescription" Value="Siguiente usa esta carpeta. Cambiar permite elegir otra." />
     <String Id="InstallDirDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
     <String Id="InstallDirDlgFolderLabel" Value="Instalar [ProductName] en:" />
 
