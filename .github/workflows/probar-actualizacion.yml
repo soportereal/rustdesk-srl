@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: [ x86, carpeta, ajeno, falla, dos ]
+        parte: [ x86, carpeta, ajeno, falla, dos, compartida ]
     steps:
       - uses: actions/checkout@v4
       - shell: pwsh

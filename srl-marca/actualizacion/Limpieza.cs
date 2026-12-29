@@ -85,7 +85,7 @@ static partial class Actualizacion
     /** quitando = ya se sabe que el común era nuestro: se busca también lo que quedó a medias. */
     static List<Viejo> Buscar(Soporte nuevo, bool quitando)
     {
-        var r = new List<Viejo>(); var paquetes = new List<Viejo>();   // un .msi no siempre dice en qué carpeta está
+        var r = new List<Viejo>(); var conOtros = new List<string>(); var paquetes = new List<Viejo>();   // un .msi no siempre dice en qué carpeta está
         var nombres = Anteriores.Concat(new[] { App, Comun }).ToArray();
         string aca = Llano(nuevo.Carpeta);
         Action<string, string, string, bool, bool> suma = (nombre, carpeta, clave, nativa, msi) =>
@@ -95,7 +95,9 @@ static partial class Actualizacion
             if (Path.GetPathRoot(carpeta).TrimEnd('\\') == carpeta) return;
             var ya = r.FirstOrDefault(x => Igual(x.Carpeta, carpeta));
             if (ya != null) { if (ya.Clave == null || msi) { ya.Clave = clave ?? ya.Clave; ya.Nativa = nativa; ya.EsMsi = msi; } return; }
-            if (Igual(nombre, Comun) && !ApuntaAca(nombre)) { Ajeno(carpeta); return; }
+            if (Igual(nombre, Comun) && !ApuntaAca(nombre)) { Ajeno("hay un RustDesk que no es nuestro en " + carpeta + ": no se toca"); return; }
+            string otra = DeMas(carpeta, nombre);
+            if (otra != null) { conOtros.Add(nombre); Ajeno("«" + nombre + "» está en una carpeta con otras cosas (" + carpeta + ", por ejemplo " + otra + "): no se toca, hay que quitarlo a mano"); return; }
             r.Add(new Viejo { Nombre = nombre, Carpeta = carpeta, Clave = clave, Nativa = nativa, EsMsi = msi });
         };
         foreach (bool nativa in Environment.Is64BitOperatingSystem ? new[] { true, false } : new[] { true })
@@ -125,9 +127,37 @@ static partial class Actualizacion
             string donde = Llano(Producto(q.Clave, "InstallLocation"));
             var suyo = r.FirstOrDefault(x => Igual(x.Nombre, q.Nombre) && !x.EsMsi && (donde == "" || Igual(x.Carpeta, donde)));
             if (suyo != null) { suyo.Clave = q.Clave; suyo.Nativa = q.Nativa; suyo.EsMsi = true; }
-            else if (!Igual(q.Nombre, Comun) || quitando) r.Add(q);  // quedó solo su renglón en Windows
+            else if ((!Igual(q.Nombre, Comun) || quitando) && (donde == "" || !Directory.Exists(donde))) r.Add(q);  // quedó solo su renglón en Windows
         }
+        // el servicio, los íconos y el renglón van por nombre: si uno se queda, no se toca ninguno que se llame igual
+        r.RemoveAll(x => conOtros.Any(n => Igual(n, x.Nombre)));
         return r;
+    }
+
+    /** Lo que se quita es la carpeta entera (el desinstalador del .msi también la vacía). Si no se llama como el programa, tiene que haber
+        solo cosas del programa. Devuelve la primera que no lo es; null = es suya. */
+    static string DeMas(string carpeta, string nombre)
+    {
+        try
+        {
+            foreach (var d in new[] { carpeta }.Concat(Directory.GetDirectories(carpeta, "*", SearchOption.AllDirectories)))
+                if ((File.GetAttributes(d) & FileAttributes.ReparsePoint) != 0) return Path.GetFileName(d);
+            if (Igual(Path.GetFileName(carpeta), nombre)) return null;
+            foreach (var d in Directory.GetDirectories(carpeta))
+            {
+                string n = Path.GetFileName(d);
+                if (!(Igual(n, "data") && Directory.Exists(Path.Combine(d, "flutter_assets"))) && !Igual(n, "drivers") && !Igual(n, "usbmmidd_v2")) return n;
+            }
+            foreach (var f in Directory.GetFiles(carpeta))
+            {
+                string n = Path.GetFileName(f);
+                if (!Igual(n, nombre + ".exe") && !Igual(n, "RuntimeBroker_rustdesk.exe") && !Igual(n, "FactuPOS-Actualizacion.exe") && !Igual(n, "Uninstall " + nombre + ".lnk")
+                    && !Igual(Path.GetExtension(n), ".dll") && !Igual(Path.GetExtension(n), ".viejo")) return n;
+            }
+            return null;
+        }
+        catch (IOException) { return "algo que no se pudo leer"; }
+        catch (UnauthorizedAccessException) { return "algo que no se pudo leer"; }
     }
 
     const string Desinstalar_ = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
@@ -165,11 +195,11 @@ static partial class Actualizacion
         return false;
     }
 
-    static void Ajeno(string carpeta)
+    static void Ajeno(string que)
     {
-        string f = Path.Combine(Carpeta, "ajeno.txt");             // se anota una vez, no cada hora
-        if (File.Exists(f) && File.ReadAllText(f) == carpeta) return;
-        File.WriteAllText(f, carpeta); Anotar("hay un RustDesk que no es nuestro en " + carpeta + ": no se toca");
+        string f = Path.Combine(Carpeta, "ajeno.txt");             // cada cosa se anota una vez, no cada hora
+        if (File.Exists(f) && File.ReadAllLines(f).Contains(que)) return;
+        File.AppendAllText(f, que + "\r\n"); Anotar(que);
     }
 
     static DateTime Tocada(string n) { string f = Path.Combine(Config(n), n + ".toml"); return File.Exists(f) ? File.GetLastWriteTimeUtc(f) : DateTime.MinValue; }
