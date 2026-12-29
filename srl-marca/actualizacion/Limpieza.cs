@@ -134,15 +134,15 @@ static partial class Actualizacion
         return r;
     }
 
-    /** Lo que se quita es la carpeta entera (el desinstalador del .msi también la vacía). Si no se llama como el programa, tiene que haber
-        solo cosas del programa. Devuelve la primera que no lo es; null = es suya. */
+    /** Lo que se quita es la carpeta entera (el desinstalador del .msi también la vacía): tiene que haber solo cosas del programa, se llame
+        como se llame (#4461: ahí puede estar la configuración de la impresora). Devuelve la primera que no lo es; null = es suya.
+        La misma lista está en instalador/Proteger.cpp. */
     static string DeMas(string carpeta, string nombre)
     {
         try
         {
             foreach (var d in new[] { carpeta }.Concat(Directory.GetDirectories(carpeta, "*", SearchOption.AllDirectories)))
                 if ((File.GetAttributes(d) & FileAttributes.ReparsePoint) != 0) return Path.GetFileName(d);
-            if (Igual(Path.GetFileName(carpeta), nombre)) return null;
             foreach (var d in Directory.GetDirectories(carpeta))
             {
                 string n = Path.GetFileName(d);
@@ -151,7 +151,7 @@ static partial class Actualizacion
             foreach (var f in Directory.GetFiles(carpeta))
             {
                 string n = Path.GetFileName(f);
-                if (!Igual(n, nombre + ".exe") && !Igual(n, "RuntimeBroker_rustdesk.exe") && !Igual(n, "FactuPOS-Actualizacion.exe") && !Igual(n, "Uninstall " + nombre + ".lnk")
+                if (!Igual(n, nombre + ".exe") && !Igual(n, "RuntimeBroker_rustdesk.exe") && !Igual(n, "FactuPOS-Actualizacion.exe") && !Igual(n, "Uninstall " + nombre + ".lnk") && !Igual(n, "desktop.ini") && !Igual(n, "Thumbs.db")
                     && !Igual(Path.GetExtension(n), ".dll") && !Igual(Path.GetExtension(n), ".viejo")) return n;
             }
             return null;

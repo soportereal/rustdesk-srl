@@ -105,6 +105,8 @@ if ($Parte -eq 'rechaza') {
     Publicar $ok4 '1.5.4'; & $Act --ahora http://otro 2>$null | Out-Null; Vale 'no acepta parámetros de más' ((Version) -eq $v0)
     function Calla([string]$que) { $a = Registro; $c = Correr '--ahora'; Vale $que ($c -eq 0 -and (Registro) -eq $a -and (Version) -eq $v0) "$c · $(Registro)" }
     Publicar $ok4 '1.5.4' @{ porcentaje = 0 };             Calla 'fuera de la etapa'
+    Publicar $ok4 '1.5.4'; $j = "C:\Program Files\$App\config.json"; Set-Content $j 'impresora'
+    No 'con la configuración de Print en su carpeta' 'otras cosas'; Vale 'y sigue ahí' ((Get-Content $j) -eq 'impresora'); Calla 'lo anota una sola vez'; Remove-Item $j
     Publicar $ok4 '1.5.2';                                 Calla 'versión menor'
     Publicar $ok4 '1.5.3';                                 Calla 'la misma versión'
     Publicar $ok4 '1.5.4'

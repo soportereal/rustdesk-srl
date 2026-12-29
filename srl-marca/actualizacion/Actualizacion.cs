@@ -27,8 +27,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("FactuPOS Actualización")]
 [assembly: AssemblyProduct("FactuPOS Actualización")]
 [assembly: AssemblyCompany("Soporte Real S.R.L.")]
-[assembly: AssemblyVersion("0.3.0.0")]
-[assembly: AssemblyFileVersion("0.3.0.0")]
+[assembly: AssemblyVersion("0.4.0.0")]
+[assembly: AssemblyFileVersion("0.4.0.0")]
 
 static partial class Actualizacion
 {
@@ -157,6 +157,8 @@ static partial class Actualizacion
         if (id == "") throw new Parar("no se pudo leer el ID: no se actualiza");
         if (!LeToca(m, id)) return;
         if (!ahora) { int h = DateTime.UtcNow.AddHours(-6).Hour; if (h >= 5 && h < 22) return; }   // hora de Costa Rica
+        string otra = DeMas(Llano(s.Carpeta), App);
+        if (otra != null) { Ajeno("Soporte está en una carpeta con otras cosas (" + s.Carpeta + ", por ejemplo " + otra + "): no se actualiza, hay que verlo a mano"); return; }
         Libre();
 
         string msi = Path.Combine(Carpeta, "soporte.msi");

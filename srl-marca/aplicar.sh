@@ -133,6 +133,9 @@ reemplazar "$S" "^( +child: Text\\('\\\$\\{translate\\('Build Date'\\)\\}: \\\$b
                               .marginSymmetric(vertical: 4.0))),"  "firma en Acerca de"
 grep -q "^import 'dart:io';" "$S" || fallo "desktop_setting_page.dart ya no importa dart:io (hace falta para leer la firma)"
 
+echo "== 2f. No tocar una carpeta que tenga cosas ajenas (srl-marca/instalador/proteger.py) — #4461"
+python3 "$AQUI/instalador/proteger.py" "$SRC/res/msi" || exit 1
+
 echo "== 3. «Powered by» (flutter/lib/common.dart)"
 F="$SRC/flutter/lib/common.dart"
 reemplazar "$F" "launchUrl\(Uri\.parse\('https://rustdesk\.com'\)\);" "launchUrl(Uri.parse('$WEB'));" "enlace del pie"
