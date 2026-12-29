@@ -1,9 +1,10 @@
 ﻿# #5019 — con un Soporte viejo DE VERDAD ya instalado, se pone el nuevo: tiene que quedar uno solo, con el ID del viejo.
+# Con -Msi se prueba ese instalador tal como sale (ya trae el actualizador adentro); con -Exe, el publicado más un actualizador recién compilado.
 # x86: RustDesk de 32 bits, más un sobrante con nuestro mismo nombre en Program Files (x86) · carpeta: .msi en otra carpeta, y cortes a mitad
 # dos: uno de 64 y otro de 32 bits a la vez
 # compartida: el viejo está en una carpeta con cosas de la persona: no se toca nada
 # ajeno: un RustDesk que no es nuestro · falla: el nuevo no arranca y tiene que seguir el viejo. Nada sale a la calle.
-param([Parameter(Mandatory)][ValidateSet('x86','carpeta','ajeno','falla','dos','compartida')][string]$Parte, [Parameter(Mandatory)][string]$Exe)
+param([Parameter(Mandatory)][ValidateSet('x86','carpeta','ajeno','falla','dos','compartida')][string]$Parte, [string]$Exe, [string]$Msi)
 $ErrorActionPreference = 'Stop'
 $W = "$env:RUNNER_TEMP\u"; New-Item -ItemType Directory -Force $W | Out-Null
 $Dir = 'C:\Program Files\FactuPOS Actualizacion'; $App = 'Soporte Remoto Factupos'; $V = 'RustDesk'; $Mio = '987654321'
@@ -30,7 +31,8 @@ $Nuevo = "C:\Program Files\$App\$App.exe"
 "== El viejo"
 $b = 'https://github.com/rustdesk/rustdesk/releases/download/1.4.6/rustdesk-1.4.6-'
 if ($Parte -in 'carpeta', 'compartida') { Invoke-WebRequest "${b}x86_64.msi" -OutFile "$W\v.msi" } else { Invoke-WebRequest "$b$(if ($Parte -eq 'x86') { 'x86-sciter' } else { 'x86_64' }).exe" -OutFile "$W\v.exe" }
-Invoke-WebRequest 'https://soportereal.com/software/factupos-app/windows/Factupos-SoporteRemoto.msi' -OutFile "$W\n.msi"
+if ($Msi) { Copy-Item $Msi "$W\n.msi"; $f = Get-AuthenticodeSignature "$W\n.msi"; Vale 'el instalador viene firmado' ($f.Status -eq 'Valid' -and $f.SignerCertificate.Subject -like '*Soporte Real S.R.L.*') $f.Status }
+else { Invoke-WebRequest 'https://soportereal.com/software/factupos-app/windows/Factupos-SoporteRemoto.msi' -OutFile "$W\n.msi" }
 Add-Content "$env:windir\System32\drivers\etc\hosts" "`n127.0.0.1 soportereal.com`n127.0.0.1 remote.factupos.com`n127.0.0.1 api.rustdesk.com`n127.0.0.1 rs-ny.rustdesk.com`n127.0.0.1 rs-sg.rustdesk.com`n127.0.0.1 rs-cn.rustdesk.com"
 ipconfig /flushdns | Out-Null
 if ($Parte -in 'carpeta', 'compartida') { $p = Start-Process msiexec "/i `"$W\v.msi`" /qn /norestart INSTALLFOLDER=`"C:\Otra Carpeta\Cosas de la oficina`"" -Wait -PassThru; "  msi: $($p.ExitCode)" }
@@ -61,14 +63,17 @@ if ($Parte -eq 'x86') {   # sobrante de una instalación vieja con nuestro nombr
 
 "== Se instala el nuevo"
 $p = Start-Process msiexec "/i `"$W\n.msi`" /qn /norestart" -Wait -PassThru; Vale 'se instala' ($p.ExitCode -in 0, 3010) $p.ExitCode
-Start-Sleep 12; $i2 = IdDe $Nuevo; Vale '(antes de limpiar tiene otro ID)' ($i2 -and $i2 -ne $Mio) $i2.Length
+if ($Msi) { Espera; if ($Parte -eq 'ajeno') { $i2 = IdDe $Nuevo; Vale 'el nuevo tiene su propio ID' ($i2 -and $i2 -ne $Mio) } }
+else { Start-Sleep 12; $i2 = IdDe $Nuevo; Vale '(antes de limpiar tiene otro ID)' ($i2 -and $i2 -ne $Mio) $i2.Length }
 if ($Parte -eq 'falla') { $k = "HKLM:\SYSTEM\CurrentControlSet\Services\$App"; $bien = (Get-ItemProperty $k).ImagePath; Set-ItemProperty $k ImagePath 'C:\Windows\System32\whoami.exe' }
-if ($Parte -eq 'x86') { $cm = Start-Process $Viejo '--cm' -PassThru; Start-Sleep 4 }
-$p = Start-Process $Exe '--instalar' -Wait -PassThru; Vale 'el actualizador queda puesto' ($p.ExitCode -eq 0) $p.ExitCode
+if ($Parte -eq 'x86' -and -not $Msi) { $cm = Start-Process $Viejo '--cm' -PassThru; Start-Sleep 4 }
+if ($Msi) { $f = Get-AuthenticodeSignature "$Dir\FactuPOS-Actualizacion.exe"; Vale 'el actualizador queda puesto y firmado' ($f.Status -eq 'Valid') $f.Status }
+else { $p = Start-Process $Exe '--instalar' -Wait -PassThru; Vale 'el actualizador queda puesto' ($p.ExitCode -eq 0) $p.ExitCode }
 
 if ($Parte -eq 'x86') {
     Espera
-    if ($cm.HasExited) { '  (--cm no se quedó abierto: no se pudo probar la sesión)' } else { Vale 'con una sesión abierta, espera' ((Test-Path $Viejo) -and [bool]((Registro) -like '*sesión abierta*')) ((Registro) -join ' | '); Stop-Process -Id $cm.Id -Force }
+    if ($Msi) { }
+    elseif ($cm.HasExited) { '  (--cm no se quedó abierto: no se pudo probar la sesión)' } else { Vale 'con una sesión abierta, espera' ((Test-Path $Viejo) -and [bool]((Registro) -like '*sesión abierta*')) ((Registro) -join ' | '); Stop-Process -Id $cm.Id -Force }
     Tarea; Espera; Queda $De
     Vale 'y el sobrante con nuestro nombre tampoco' (-not (Test-Path "C:\Program Files (x86)\$App") -and -not (Test-Path "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\$App"))
     $n = @(Registro).Count; Tarea; Espera; Vale 'otra vuelta no vuelve a tocar nada' (-not ((Registro | Select-Object -Skip $n) -like '*Soporte:*')) ((Registro | Select-Object -Skip $n) -join ' | ')

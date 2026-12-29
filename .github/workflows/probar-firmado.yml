@@ -1,0 +1,29 @@
+# #5019: el instalador YA FIRMADO de un armado, encima de un Soporte viejo de verdad. No firma ni publica: solo lo baja de ese armado.
+name: Probar uno solo, firmado
+on:
+  push:
+    branches: [ 'uno-solo-**' ]
+    paths: [ '.github/workflows/probar-firmado.yml' ]
+permissions:
+  contents: read
+  actions: read
+env:
+  ARMADO: 52431092363
+jobs:
+  firmado:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [ x86, dos, ajeno, compartida ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: SoporteRemoto-Factupos-1.5.3-windows-msi
+          run-id: ${{ env.ARMADO }}
+          github-token: ${{ github.token }}
+          path: m
+      - shell: pwsh
+        run: srl-marca/actualizacion/prueba-uno-solo.ps1 ${{ matrix.parte }} -Msi (Get-Item m\*.msi).FullName
