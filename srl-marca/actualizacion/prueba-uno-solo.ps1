@@ -1,7 +1,8 @@
 ﻿# #5019 — con un Soporte viejo DE VERDAD ya instalado, se pone el nuevo: tiene que quedar uno solo, con el ID del viejo.
 # x86: RustDesk de 32 bits, más un sobrante con nuestro mismo nombre en Program Files (x86) · carpeta: .msi en otra carpeta, y cortes a mitad
+# dos: uno de 64 y otro de 32 bits a la vez
 # ajeno: un RustDesk que no es nuestro · falla: el nuevo no arranca y tiene que seguir el viejo. Nada sale a la calle.
-param([Parameter(Mandatory)][ValidateSet('x86','carpeta','ajeno','falla')][string]$Parte, [Parameter(Mandatory)][string]$Exe)
+param([Parameter(Mandatory)][ValidateSet('x86','carpeta','ajeno','falla','dos')][string]$Parte, [Parameter(Mandatory)][string]$Exe)
 $ErrorActionPreference = 'Stop'
 $W = "$env:RUNNER_TEMP\u"; New-Item -ItemType Directory -Force $W | Out-Null
 $Dir = 'C:\Program Files\FactuPOS Actualizacion'; $App = 'Soporte Remoto Factupos'; $V = 'RustDesk'; $Mio = '987654321'
@@ -34,6 +35,12 @@ ipconfig /flushdns | Out-Null
 if ($Parte -eq 'carpeta') { $p = Start-Process msiexec "/i `"$W\v.msi`" /qn /norestart INSTALLFOLDER=`"C:\Otra Carpeta\$V`"" -Wait -PassThru; "  msi: $($p.ExitCode)" }
 else { Start-Process "$W\v.exe" '--silent-install'; for ($i = 0; $i -lt 40 -and (Servicio $V) -ne 'Running'; $i++) { Start-Sleep 3 } }
 Start-Sleep 8
+if ($Parte -eq 'dos') {   # encima, el de 32 bits: se queda con el servicio y deja la carpeta del otro
+    Invoke-WebRequest "${b}x86-sciter.exe" -OutFile "$W\v32.exe"; Start-Process "$W\v32.exe" '--silent-install'
+    $x86 = "C:\Program Files (x86)\$V\$V.exe"; for ($i = 0; $i -lt 40 -and -not ((Test-Path $x86) -and (Servicio $V) -eq 'Running'); $i++) { Start-Sleep 3 }; Start-Sleep 8
+    if (-not (Test-Path "C:\Program Files\$V\$V.exe")) { New-Item -ItemType Directory -Force "C:\Program Files\$V" | Out-Null; Copy-Item "$W\v.exe" "C:\Program Files\$V\$V.exe"; '  (el de 32 quitó al de 64: se repone su carpeta)' }
+    Vale 'hay dos a la vez' ((Test-Path $x86) -and (Test-Path "C:\Program Files\$V\$V.exe"))
+}
 $svc = (Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Services\$V").ImagePath; $Viejo = [regex]::Match($svc, '^"?(.+?\.exe)').Groups[1].Value; $De = Split-Path $Viejo
 "  $Viejo · entradas: $((Entradas | ForEach-Object { $_.PSPath -replace '.*SOFTWARE' }) -join ' | ')"
 Vale 'está instalado y anda' ((Test-Path $Viejo) -and (Servicio $V) -eq 'Running')
@@ -78,6 +85,7 @@ elseif ($Parte -eq 'carpeta') {
     # el desinstalador de Windows sigue solo aunque maten al que lo llamó: si todavía está en eso, se termina a la vuelta siguiente
     Espera; Tarea; Espera; Queda $De
 }
+elseif ($Parte -eq 'dos') { Espera; Queda 'C:\Program Files\RustDesk'; Vale 'ni el de 32 bits' (-not (Test-Path "C:\Program Files (x86)\$V")) }
 elseif ($Parte -eq 'ajeno') {
     Espera; Vale 'sigue instalado y andando' ((Test-Path $Viejo) -and (Servicio $V) -eq 'Running'); Vale 'con su ID' ((IdDe $Viejo) -eq $Mio)
     Vale 'lo anota' ([bool]((Registro) -like '*no es nuestro*')) ((Registro) -join ' | '); Vale 'el nuevo no cambió de ID' ((IdDe $Nuevo) -eq $i2)
