@@ -31,7 +31,7 @@ static std::wstring CosaAjena(std::wstring carpeta)
             suyo = EsUno(n, { L"drivers", L"usbmmidd_v2" }) || (EsUno(n, { L"data" }) && PathIsDirectoryW((carpeta + L"\\data\\flutter_assets").c_str()));
         else
             suyo = EsUno(n, { L"Soporte Remoto Factupos.exe", L"RuntimeBroker_rustdesk.exe", L"FactuPOS-Actualizacion.exe",
-                              L"Uninstall Soporte Remoto Factupos.lnk", L"desktop.ini", L"Thumbs.db" })
+                              L"Uninstall Soporte Remoto Factupos.lnk", L"desktop.ini", L"Thumbs.db", L"custom_.txt", L"custom.txt" })
                 || PathMatchSpecW(n, L"*.dll") || PathMatchSpecW(n, L"*.viejo");
         if (!suyo) r = n;
     } while (r.empty() && FindNextFileW(h, &d));

@@ -2,11 +2,12 @@
 # x86: RustDesk de 32 bits, más un sobrante con nuestro mismo nombre en Program Files (x86) · carpeta: .msi en otra carpeta, y cortes a mitad
 # dos: uno de 64 y otro de 32 bits a la vez
 # compartida: el viejo está en una carpeta con cosas de la persona: no se toca nada
+# soportereal: nuestro SoporteReal.exe de antes ($ViejoExe), que trae custom_.txt; el actualizador 0.4.0 lo tomaba por ajeno (#4461)
 # ajeno: un RustDesk que no es nuestro · falla: el nuevo no arranca y tiene que seguir el viejo. Nada sale a la calle.
-param([Parameter(Mandatory)][ValidateSet('x86','carpeta','ajeno','falla','dos','compartida')][string]$Parte, [Parameter(Mandatory)][string]$Exe)
+param([Parameter(Mandatory)][ValidateSet('x86','carpeta','ajeno','falla','dos','compartida','soportereal')][string]$Parte, [Parameter(Mandatory)][string]$Exe, [string]$ViejoExe)
 $ErrorActionPreference = 'Stop'
 $W = "$env:RUNNER_TEMP\u"; New-Item -ItemType Directory -Force $W | Out-Null
-$Dir = 'C:\Program Files\FactuPOS Actualizacion'; $App = 'Soporte Remoto Factupos'; $V = 'RustDesk'; $Mio = '987654321'
+$Dir = 'C:\Program Files\FactuPOS Actualizacion'; $App = 'Soporte Remoto Factupos'; $V = if ($Parte -eq 'soportereal') { 'SoporteReal' } else { 'RustDesk' }; $Mio = '987654321'
 $Cfg = "$env:windir\ServiceProfiles\LocalService\AppData\Roaming"
 $malas = 0
 function Vale([string]$que, [bool]$ok, $dato = '') { if ($ok) { "  OK   $que" } else { $script:malas++; "  MAL  $que  [$dato]" } }
@@ -29,7 +30,7 @@ $Nuevo = "C:\Program Files\$App\$App.exe"
 
 "== El viejo"
 $b = 'https://github.com/rustdesk/rustdesk/releases/download/1.4.6/rustdesk-1.4.6-'
-if ($Parte -in 'carpeta', 'compartida') { Invoke-WebRequest "${b}x86_64.msi" -OutFile "$W\v.msi" } else { Invoke-WebRequest "$b$(if ($Parte -eq 'x86') { 'x86-sciter' } else { 'x86_64' }).exe" -OutFile "$W\v.exe" }
+if ($Parte -in 'carpeta', 'compartida') { Invoke-WebRequest "${b}x86_64.msi" -OutFile "$W\v.msi" } elseif ($Parte -eq 'soportereal') { Copy-Item $ViejoExe "$W\v.exe" } else { Invoke-WebRequest "$b$(if ($Parte -eq 'x86') { 'x86-sciter' } else { 'x86_64' }).exe" -OutFile "$W\v.exe" }
 Invoke-WebRequest 'https://soportereal.com/software/factupos-app/windows/Factupos-SoporteRemoto.msi' -OutFile "$W\n.msi"
 Add-Content "$env:windir\System32\drivers\etc\hosts" "`n127.0.0.1 soportereal.com`n127.0.0.1 remote.factupos.com`n127.0.0.1 api.rustdesk.com`n127.0.0.1 rs-ny.rustdesk.com`n127.0.0.1 rs-sg.rustdesk.com`n127.0.0.1 rs-cn.rustdesk.com"
 ipconfig /flushdns | Out-Null
@@ -60,10 +61,19 @@ if ($Parte -eq 'x86') {   # sobrante de una instalación vieja con nuestro nombr
 }
 
 "== Se instala el nuevo"
+# El .msi publicado ya trae un actualizador, que se pone a limpiar solo: con su mismo candado tomado no hace nada y se prueba el de acá
+if ($Parte -ne 'soportereal') { $candado = New-Object System.Threading.Mutex($true, 'Global\FactuPOS-Actualizacion') }
 $p = Start-Process msiexec "/i `"$W\n.msi`" /qn /norestart" -Wait -PassThru; Vale 'se instala' ($p.ExitCode -in 0, 3010) $p.ExitCode
 Start-Sleep 12; $i2 = IdDe $Nuevo; Vale '(antes de limpiar tiene otro ID)' ($i2 -and $i2 -ne $Mio) $i2.Length
+if ($candado) { $candado.ReleaseMutex(); $candado.Dispose() }
 if ($Parte -eq 'falla') { $k = "HKLM:\SYSTEM\CurrentControlSet\Services\$App"; $bien = (Get-ItemProperty $k).ImagePath; Set-ItemProperty $k ImagePath 'C:\Windows\System32\whoami.exe' }
 if ($Parte -eq 'x86') { $cm = Start-Process $Viejo '--cm' -PassThru; Start-Sleep 4 }
+if ($Parte -eq 'soportereal') {
+    "  en la carpeta: $((Get-ChildItem $De | Where-Object Extension -ne '.dll').Name -join ', ')"
+    Vale 'trae custom_.txt' (Test-Path "$De\custom_.txt"); Espera
+    $anda = (Registro) -like '*custom_.txt*'; if ($anda) { '  (el publicado lo deja, como en los clientes)' } else { '  (el publicado ya no lo deja)'; (Registro) -join ' | ' }
+    Set-Content "$De\config.json" '{"queue":"301"}'
+}
 $p = Start-Process $Exe '--instalar' -Wait -PassThru; Vale 'el actualizador queda puesto' ($p.ExitCode -eq 0) $p.ExitCode
 
 if ($Parte -eq 'x86') {
@@ -92,6 +102,10 @@ elseif ($Parte -eq 'compartida') {
     Vale 'lo de la persona sigue ahí' ((Get-Content "$c\Fotos\a.txt") -eq 'hola' -and (Test-Path "$c\Planilla.xlsx") -and (Test-Path "$c\otro.exe")); Vale 'y su programa, abierto' (-not $otro.HasExited)
     Vale 'el viejo sigue andando' ((Test-Path $Viejo) -and (Servicio $V) -eq 'Running'); Vale 'con su ID' ((IdDe $Viejo) -eq $Mio); Vale 'el nuevo anda' ((Servicio $App) -eq 'Running')
     Vale 'lo anota, una sola vez' (@((Registro) -like '*carpeta con otras cosas*').Count -eq 1) ((Registro) -join ' | ')
+}
+elseif ($Parte -eq 'soportereal') {
+    Espera; Vale 'con lo de Print en la carpeta, no se toca' ((Test-Path $Viejo) -and (Test-Path "$De\config.json") -and [bool]((Registro) -like '*config.json*')) ((Registro) -join ' | ')
+    Vale 'y el viejo sigue andando' ((Servicio $V) -eq 'Running'); Remove-Item "$De\config.json"; Tarea; Espera; Queda $De
 }
 elseif ($Parte -eq 'dos') { Espera; Queda 'C:\Program Files\RustDesk'; Vale 'ni el de 32 bits' (-not (Test-Path "C:\Program Files (x86)\$V")) }
 elseif ($Parte -eq 'ajeno') {

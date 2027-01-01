@@ -152,6 +152,7 @@ static partial class Actualizacion
             {
                 string n = Path.GetFileName(f);
                 if (!Igual(n, nombre + ".exe") && !Igual(n, "RuntimeBroker_rustdesk.exe") && !Igual(n, "FactuPOS-Actualizacion.exe") && !Igual(n, "Uninstall " + nombre + ".lnk") && !Igual(n, "desktop.ini") && !Igual(n, "Thumbs.db")
+                    && !Igual(n, "custom_.txt") && !Igual(n, "custom.txt")   // las opciones con que se armó SoporteReal
                     && !Igual(Path.GetExtension(n), ".dll") && !Igual(Path.GetExtension(n), ".viejo")) return n;
             }
             return null;

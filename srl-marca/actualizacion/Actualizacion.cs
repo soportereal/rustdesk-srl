@@ -27,8 +27,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("FactuPOS Actualización")]
 [assembly: AssemblyProduct("FactuPOS Actualización")]
 [assembly: AssemblyCompany("Soporte Real S.R.L.")]
-[assembly: AssemblyVersion("0.4.0.0")]
-[assembly: AssemblyFileVersion("0.4.0.0")]
+[assembly: AssemblyVersion("0.4.1.0")]
+[assembly: AssemblyFileVersion("0.4.1.0")]
 
 static partial class Actualizacion
 {

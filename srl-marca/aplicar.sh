@@ -136,6 +136,10 @@ grep -q "^import 'dart:io';" "$S" || fallo "desktop_setting_page.dart ya no impo
 echo "== 2f. No tocar una carpeta que tenga cosas ajenas (srl-marca/instalador/proteger.py) — #4461"
 python3 "$AQUI/instalador/proteger.py" "$SRC/res/msi" || exit 1
 
+echo "== 2g. El ícono del escritorio se pone siempre al actualizar (res/msi/Package/Fragments/ShortcutProperties.wxs) — #4461"
+# RustDesk recuerda si la vez anterior quedó sin ícono y lo repite. Sin esta línea arranca siempre marcado; a mano se puede desmarcar.
+reemplazar "$SRC/res/msi/Package/Fragments/ShortcutProperties.wxs" '^[ \t]*<SetProperty Id="DESKTOPSHORTCUTS" Value="" [^\n]*/>\r?\n' "" "ícono del escritorio"
+
 echo "== 3. «Powered by» (flutter/lib/common.dart)"
 F="$SRC/flutter/lib/common.dart"
 reemplazar "$F" "launchUrl\(Uri\.parse\('https://rustdesk\.com'\)\);" "launchUrl(Uri.parse('$WEB'));" "enlace del pie"
